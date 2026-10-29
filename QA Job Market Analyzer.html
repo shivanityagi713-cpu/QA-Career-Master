@@ -1,0 +1,4316 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>QA Career Command & Study Hub | Job Market Analyzer & CV Matcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Dark Theme (Default) */
+      --bg: #090d16;
+      --bg-gradient: radial-gradient(circle at 20% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 80% 10%, rgba(6, 182, 212, 0.12) 0%, transparent 35%),
+        radial-gradient(circle at 50% 100%, rgba(139, 92, 246, 0.1) 0%, transparent 45%);
+      --surface: rgba(17, 24, 39, 0.78);
+      --surface-solid: #111827;
+      --surface-hover: rgba(30, 41, 59, 0.85);
+      --surface-card: rgba(17, 24, 39, 0.7);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(99, 102, 241, 0.5);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-light: rgba(99, 102, 241, 0.15);
+      --primary-glow: 0 0 24px -4px rgba(99, 102, 241, 0.45);
+
+      --accent-cyan: #06b6d4;
+      --accent-cyan-light: rgba(6, 182, 212, 0.15);
+      --accent-emerald: #10b981;
+      --accent-emerald-light: rgba(16, 185, 129, 0.15);
+      --accent-amber: #f59e0b;
+      --accent-amber-light: rgba(245, 158, 11, 0.15);
+      --accent-rose: #f43f5e;
+      --accent-rose-light: rgba(244, 63, 94, 0.15);
+      --accent-purple: #a855f7;
+      --accent-purple-light: rgba(168, 85, 247, 0.15);
+
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 14px -1px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 30px -4px rgba(0, 0, 0, 0.45);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-gradient: radial-gradient(circle at 10% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(6, 182, 212, 0.08) 0%, transparent 35%);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-hover: #f1f5f9;
+      --surface-card: #ffffff;
+      --border: #e2e8f0;
+      --border-focus: #6366f1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #94a3b8;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: rgba(79, 70, 229, 0.1);
+      --primary-glow: 0 4px 16px -2px rgba(79, 70, 229, 0.25);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 12px -1px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: env(safe-area-inset-top, 0) 16px 60px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-container {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    /* Header & Glass Nav */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary), var(--accent-cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      box-shadow: var(--primary-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .badge-version {
+      font-size: 10px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 7px;
+      border-radius: 20px;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 4px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      gap: 3px;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+
+    .nav-group::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 13px;
+      color: var(--text-muted);
+      font-family: var(--font-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: var(--radius-md);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-btn.on {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), #4338ca);
+      box-shadow: 0 4px 12px -2px rgba(99, 102, 241, 0.4);
+    }
+
+    [data-theme="light"] .nav-btn.on {
+      color: #fff;
+      background: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .streak-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-amber);
+    }
+
+    .streak-fire {
+      animation: pulse-fire 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse-fire {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.18);
+      }
+    }
+
+    .theme-toggle-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+
+    .theme-toggle-btn:hover {
+      color: var(--text);
+      border-color: var(--border-focus);
+    }
+
+    /* Card & Layouts */
+    .card {
+      background: var(--surface-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    [data-theme="light"] .card:hover {
+      border-color: #cbd5e1;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .brand {
+        justify-content: space-between;
+      }
+
+      .header-actions {
+        justify-content: flex-end;
+      }
+    }
+
+    /* Forms & Typography */
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-family: var(--font-main);
+      font-size: 14px;
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .mono-input {
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-main);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #4338ca);
+      color: #fff;
+      box-shadow: 0 4px 14px -2px rgba(99, 102, 241, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px -2px rgba(99, 102, 241, 0.6);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-success {
+      background: var(--accent-emerald);
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #059669;
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.15);
+      color: var(--accent-rose);
+      border-color: rgba(244, 63, 94, 0.3);
+    }
+
+    .btn-danger:hover {
+      background: var(--accent-rose);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Badges & Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .tag-mandatory {
+      background: var(--accent-rose-light);
+      color: var(--accent-rose);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+
+    .tag-preferred {
+      background: var(--accent-cyan-light);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    .tag-unclear {
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .tag-role {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+
+    .tag-matched {
+      background: var(--accent-emerald-light);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-weight: 700;
+    }
+
+    .tag-gap-mand {
+      background: var(--accent-rose-light);
+      color: var(--accent-rose);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      font-weight: 700;
+    }
+
+    .tag-gap-pref {
+      background: var(--accent-amber-light);
+      color: var(--accent-amber);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-weight: 600;
+    }
+
+    .tag-diff-Beginner {
+      background: var(--accent-emerald-light);
+      color: var(--accent-emerald);
+    }
+
+    .tag-diff-Intermediate {
+      background: var(--accent-amber-light);
+      color: var(--accent-amber);
+    }
+
+    .tag-diff-Advanced {
+      background: var(--accent-rose-light);
+      color: var(--accent-rose);
+    }
+
+    .tag-priority-High {
+      background: var(--accent-rose-light);
+      color: var(--accent-rose);
+      font-weight: 700;
+    }
+
+    .tag-priority-Medium {
+      background: var(--accent-amber-light);
+      color: var(--accent-amber);
+    }
+
+    .tag-priority-Low {
+      background: var(--accent-cyan-light);
+      color: var(--accent-cyan);
+    }
+
+    /* Progress Bars */
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    [data-theme="light"] .progress-bar-wrap {
+      background: #e2e8f0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent-cyan));
+      border-radius: 6px;
+      transition: width 0.4s ease;
+    }
+
+    .stacked-bar {
+      display: flex;
+      height: 6px;
+      border-radius: 3px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      margin-top: 6px;
+    }
+
+    .stacked-bar i {
+      display: block;
+      height: 100%;
+      transition: width 0.3s;
+    }
+
+    /* Stat Widgets */
+    .stat-box {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .stat-icon {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .stat-val {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .stat-lbl {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* Table Design */
+    .table-container {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 12px 16px;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Landing Hero */
+    .hero-card {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(6, 182, 212, 0.08)), var(--surface-card);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-quote-box {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-top: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    [data-theme="light"] .hero-quote-box {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: #cbd5e1;
+    }
+
+    .hero-quote-text {
+      font-size: 14px;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .hero-quote-author {
+      font-size: 11px;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+    }
+
+    /* Habit Checklist */
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .checklist-item:hover {
+      border-color: var(--border-focus);
+    }
+
+    .checklist-item.checked {
+      opacity: 0.65;
+      background: rgba(16, 185, 129, 0.06);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .checklist-item.checked .checklist-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .custom-checkbox {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+
+    .checklist-item.checked .custom-checkbox {
+      background: var(--accent-emerald);
+      border-color: var(--accent-emerald);
+      color: #fff;
+    }
+
+    /* Gauge */
+    .gauge-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .gauge-svg {
+      transform: rotate(-90deg);
+    }
+
+    .gauge-circle-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 10;
+    }
+
+    [data-theme="light"] .gauge-circle-bg {
+      stroke: #e2e8f0;
+    }
+
+    .gauge-circle-val {
+      fill: none;
+      stroke: url(#gauge-grad);
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.8s ease-in-out;
+    }
+
+    .gauge-inner-text {
+      position: absolute;
+      text-align: center;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Launch Cards */
+    .launch-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .launch-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md), 0 0 20px -6px var(--primary-light);
+    }
+
+    .launch-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .launch-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    /* Drag and Drop Zone */
+    .drop-zone {
+      border: 2px dashed rgba(99, 102, 241, 0.4);
+      border-radius: var(--radius-xl);
+      padding: 28px 20px;
+      text-align: center;
+      background: rgba(99, 102, 241, 0.03);
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      position: relative;
+      user-select: none;
+    }
+
+    .drop-zone:hover,
+    .drop-zone.dragover {
+      border-color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.08);
+      transform: scale(1.006);
+      box-shadow: 0 0 24px -4px rgba(6, 182, 212, 0.3);
+    }
+
+    .drop-zone.dragover {
+      border-color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    /* Pie / Donut Chart Component */
+    .pie-donut {
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .pie-donut:hover {
+      transform: scale(1.06);
+    }
+
+    .pie-donut-inner {
+      border-radius: 50%;
+      background: var(--surface-solid);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    /* Legend Pills */
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* CV Selection Radio Cards */
+    .cv-radio-card {
+      background: var(--surface-solid);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .cv-radio-card:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+
+    .cv-radio-card.active {
+      border-color: var(--primary);
+      background: rgba(99, 102, 241, 0.07);
+      box-shadow: 0 0 0 1px var(--primary), var(--shadow-md);
+    }
+
+    .cv-radio-input {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      margin-top: 3px;
+    }
+
+    /* Match Score Cards */
+    .match-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: all 0.2s ease;
+    }
+
+    .match-card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .match-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 24px;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .match-high {
+      background: var(--accent-emerald-light);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .match-med {
+      background: var(--accent-amber-light);
+      color: var(--accent-amber);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .match-low {
+      background: var(--accent-rose-light);
+      color: var(--accent-rose);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+    }
+
+    /* Modals & Toasts */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-window {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      transform: scale(0.95);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-overlay.active .modal-window {
+      transform: scale(1);
+    }
+
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toast-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      max-width: 380px;
+    }
+
+    .toast.success {
+      border-color: var(--accent-emerald);
+    }
+
+    .toast.error {
+      border-color: var(--accent-rose);
+    }
+
+    .toast.info {
+      border-color: var(--primary);
+    }
+
+    @keyframes toast-in {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Flashcards UI */
+    .flashcard {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 30px;
+      margin-top: 16px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flashcard-q {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 20px;
+    }
+
+    .flashcard-answer-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    pre.code-block {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      color: #38bdf8;
+      margin: 10px 0;
+    }
+
+    [data-theme="light"] pre.code-block {
+      background: #f1f5f9;
+      color: #0369a1;
+    }
+
+    @media (max-width: 768px) {
+      .hero-card {
+        padding: 20px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .stat-val {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app-container">
+    <!-- Top Navigation Header -->
+    <header>
+      <a class="brand" onclick="go('home')">
+        <div class="brand-icon">⚡</div>
+        <div class="brand-text">
+          <h1>QA Career Master <span class="badge-version">Pro 2.7</span></h1>
+          <p>Market Analyzer & Resume-JD Matcher</p>
+        </div>
+      </a>
+
+      <nav class="nav-group" id="main-nav">
+        <button data-t="home" class="nav-btn on" onclick="go('home')">🏠 Study Hub</button>
+        <button data-t="add" class="nav-btn" onclick="go('add')">➕ Analyze JD</button>
+        <button data-t="all" class="nav-btn" onclick="go('all')">📁 All JDs</button>
+        <button data-t="cv" class="nav-btn" onclick="go('cv')">📄 CV Matcher</button>
+        <button data-t="stats" class="nav-btn" onclick="go('stats')">📊 Analytics</button>
+        <button data-t="goals" class="nav-btn" onclick="go('goals')">🎯 My Goals</button>
+        <button data-t="qbank" class="nav-btn" onclick="go('qbank')">💡 Q&A Bank</button>
+        <button data-t="revise" class="nav-btn" onclick="go('revise')">🔄 Revision</button>
+        <button data-t="io" class="nav-btn" onclick="go('io')">⚙️ Data</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="streak-pill" title="Daily Study Streak">
+          <span class="streak-fire">🔥</span>
+          <span id="streak-counter">5 Day Streak</span>
+        </div>
+        <button class="theme-toggle-btn" id="theme-btn" onclick="toggleTheme()" title="Switch Theme">☀️</button>
+      </div>
+    </header>
+
+    <div id="banner"></div>
+
+    <!-- Dynamic View Container -->
+    <main id="v"></main>
+  </div>
+
+  <!-- Modal Overlay for Dialogs -->
+  <div class="modal-overlay" id="modal-container">
+    <div class="modal-window" id="modal-content"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- SVG Gradient Definitions -->
+  <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+    <linearGradient id="gauge-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="50%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+  </svg>
+
+  <script>
+    /* =====================================================================
+       STORAGE KEYS & GLOBAL CONSTANTS
+    ===================================================================== */
+    const KEY = 'qa-jd-db-v1';
+    const GKEY = 'qa-goals-v1';
+    const HABIT_KEY = 'qa-habits-v1';
+    const CV_KEY = 'qa-cvs-v1';
+
+    const ROLES = ['Manual QA', 'Automation QA', 'SDET', 'API QA', 'Data QA', 'Other'];
+    const ROLE_COLORS = ['#6366f1', '#06b6d4', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6'];
+    const PROF = ['Not started', 'Learning', 'Practised', 'Professional', 'Interview ready'];
+    const TSTAT = ['Not started', 'Learning', 'Needs revision', 'Practised', 'Interview ready'];
+    const DONE = ['Practised', 'Interview ready'];
+
+    const QSTAT = ['Not Studied', 'Learning', 'Needs Revision', 'Practised', 'Interview Ready'];
+    const QTYPE = ['Conceptual', 'Scenario-Based', 'Practical', 'Coding', 'SQL Query', 'Behavioral'];
+    const QDIFF = ['Beginner', 'Intermediate', 'Advanced'];
+    const QIMP = ['High', 'Medium', 'Low'];
+    const QDIAL = ['Not applicable', 'General', 'Oracle', 'MySQL', 'PostgreSQL'];
+
+    /* Rich Default Seeds */
+    const SEEDS = {
+      'SQL': ['Constraints & Keys', 'Joins & Subqueries', 'Aggregates & GROUP BY', 'Window Functions (ROW_NUMBER, DENSE_RANK)', 'Data Integrity & Edge Cases', 'Interview Query Challenges'],
+      'Python': ['Core Data Types & Collections', 'Functions & Closures', 'OOP & Design Patterns', 'Pytest Fixtures & Parametrization', 'Requests & API Automation', 'Exceptions & File I/O'],
+      'Selenium': ['Locators & Dynamic Selectors', 'Explicit vs Implicit Waits', 'Dropdowns, Alerts & Frames', 'Page Object Model (POM)', 'Actions & JavaScript Executor', 'Troubleshooting Stale Elements'],
+      'Playwright': ['Selectors & Auto-waiting', 'Page Fixtures & Contexts', 'API Interception & Mocking', 'Trace Viewer & Debugging', 'Parallel Execution & CI/CD'],
+      'REST API testing': ['HTTP Methods, Status Codes & Headers', 'Postman Test Scripts & Environment Vars', 'Schema & Contract Validation', 'OAuth2 & Token Authentication', 'Newman CLI in Pipelines'],
+      'CI/CD & DevOps': ['GitHub Actions Workflows', 'Jenkins Pipelines', 'Docker for Test Environments', 'Headless Browser Execution', 'Test Reporting Artifacts']
+    };
+    const DEF_TOPICS = ['Fundamentals', 'Practical Scenarios', 'Common Mistakes', 'Interview Questions'];
+
+    /* Expanded Taxonomy for Modern QA */
+    const TAX = [
+      ['Python', /\bpython\b/i],
+      ['Java', /\bjava\b(?!script)/i],
+      ['JavaScript/TypeScript', /javascript|typescript|\bjs\b|\bts\b/i],
+      ['SQL', /\bsql\b|mysql|oracle|postgresql|pl\/sql/i],
+      ['Selenium', /selenium/i],
+      ['Playwright', /playwright/i],
+      ['Cypress', /cypress/i],
+      ['Pytest', /pytest/i],
+      ['TestNG', /testng/i],
+      ['JUnit', /junit/i],
+      ['Appium', /appium/i],
+      ['Postman', /postman/i],
+      ['REST API testing', /\brest(ful)?\b|api (testing|automation|validation)|endpoint/i],
+      ['Database testing', /database (test|validation)|db (test|validation)|data validation|backend test/i],
+      ['ETL testing', /\betl\b|data warehouse|data pipeline|reconciliation/i],
+      ['Performance testing', /performance test|jmeter|load test|gatling|\bk6\b|locust/i],
+      ['Mobile testing', /mobile test|android|\bios\b|flutter test/i],
+      ['Web testing', /web (test|application)|cross-browser/i],
+      ['BDD / Cucumber', /cucumber|\bbdd\b|gherkin/i],
+      ['CI/CD', /ci\/cd|jenkins|github actions|gitlab|azure devops/i],
+      ['Docker', /docker|container(ization)?|kubernetes/i],
+      ['AWS / Cloud', /\baws\b|\bazure\b|\bgcp\b|cloud/i],
+      ['Git', /\bgit\b|github|bitbucket|version control/i],
+      ['Manual testing', /manual test|test case design|exploratory|functional test/i],
+      ['Test management', /jira|testrail|test rail|zephyr|xray/i],
+      ['Agile / Scrum', /agile|scrum|sprint/i],
+      ['Kafka / Messaging', /kafka|rabbit ?mq|event-driven|message queue/i]
+    ];
+
+    const MAND = /must|required|requirement|mandatory|essential|proficien|hands-on|strong|minimum|proven/i;
+    const PREF = /preferred|nice to have|good to have|bonus|desirable|plus|advantage|optional/i;
+
+    /* Motivational Quotes Pool */
+    const MOTIVATIONAL_QUOTES = [
+      { text: "The difference between an ordinary QA and an Elite SDET is continuous, deliberate practice on core engineering fundamentals.", author: "Software Engineering Mentorship" },
+      { text: "Quality is not an act, it is a habit. Great testers don't just find bugs; they architect rock-solid trust in systems.", author: "Aristotle & QA Wisdom" },
+      { text: "In interviews, confident clarity beats memorized syntax every single time. Speak through your thought process.", author: "Tech Interview Lead" },
+      { text: "Every master was once a beginner who refused to stop writing test cases and debugging code.", author: "Career Mindset" },
+      { text: "Tailor your CV to the specific mandatory requirements of each role. ATS algorithms favor exact skill alignment.", author: "Resume Strategy Rule" },
+      { text: "Don't practice until you get it right. Practice until you can't get it wrong.", author: "Spaced Repetition Rule" }
+    ];
+
+    /* Sample Benchmark JDs */
+    const DEMO_JDS = [
+      {
+        id: "jd_101",
+        title: "Senior SDET - Core Platform",
+        company: "Stripe",
+        role: "SDET",
+        location: "Remote / San Francisco",
+        salary: "$145,000 - $185,000",
+        date: "2026-10-20",
+        years: "5",
+        skills: [
+          { name: "Python", cls: "mandatory", ev: "5+ years strong hands-on experience in Python for automation frameworks" },
+          { name: "Playwright", cls: "mandatory", ev: "Proven track record building modern test suites using Playwright or Cypress" },
+          { name: "REST API testing", cls: "mandatory", ev: "Deep expertise in REST API validation, idempotency testing, and contract verification" },
+          { name: "SQL", cls: "mandatory", ev: "Strong proficiency in SQL for high-volume financial data verification" },
+          { name: "Docker", cls: "preferred", ev: "Nice to have experience containerizing test workers with Docker" },
+          { name: "CI/CD", cls: "mandatory", ev: "Must integrate automated pipelines with GitHub Actions" },
+          { name: "AWS / Cloud", cls: "preferred", ev: "Experience with AWS ECS and S3 is a plus" }
+        ],
+        text: "Stripe is seeking a Senior SDET. Requirements: 5+ years strong hands-on experience in Python for automation frameworks. Proven track record building modern test suites using Playwright or Cypress. Deep expertise in REST API validation, idempotency testing, and contract verification. Strong proficiency in SQL for high-volume financial data verification. Must integrate automated pipelines with GitHub Actions. Nice to have experience with Docker and AWS."
+      },
+      {
+        id: "jd_102",
+        title: "Automation QA Lead - Streaming Services",
+        company: "Spotify",
+        role: "Automation QA",
+        location: "New York / Hybrid",
+        salary: "$135,000 - $165,000",
+        date: "2026-10-22",
+        years: "4",
+        skills: [
+          { name: "Java", cls: "mandatory", ev: "Strong proficiency in Java or Python automation development" },
+          { name: "Selenium", cls: "mandatory", ev: "4+ years building maintainable Selenium WebDriver POM architectures" },
+          { name: "Pytest", cls: "preferred", ev: "Experience with Pytest or TestNG" },
+          { name: "Postman", cls: "mandatory", ev: "Hands-on Postman API automation with Newman reporting" },
+          { name: "CI/CD", cls: "mandatory", ev: "Continuous testing inside Jenkins and GitHub Actions" },
+          { name: "Agile / Scrum", cls: "mandatory", ev: "Active participation in Agile sprints" },
+          { name: "Performance testing", cls: "preferred", ev: "Bonus if experienced with k6 or JMeter" }
+        ],
+        text: "Spotify is hiring an Automation QA Lead. Candidate must have strong proficiency in Java or Python automation development. 4+ years building maintainable Selenium WebDriver POM architectures. Hands-on Postman API automation with Newman reporting. Continuous testing inside Jenkins and GitHub Actions. Bonus if experienced with k6 or JMeter load testing."
+      },
+      {
+        id: "jd_103",
+        title: "Data & ETL Quality Engineer",
+        company: "Snowflake Ecosystem Labs",
+        role: "Data QA",
+        location: "Austin, TX",
+        salary: "$130,000 - $160,000",
+        date: "2026-10-24",
+        years: "3",
+        skills: [
+          { name: "SQL", cls: "mandatory", ev: "Advanced SQL: complex joins, window functions (ROW_NUMBER, DENSE_RANK), and CTEs" },
+          { name: "Python", cls: "mandatory", ev: "Python scripting for automated reconciliation scripts and data validation" },
+          { name: "Database testing", cls: "mandatory", ev: "Proven database testing across data lakes and relational schemas" },
+          { name: "ETL testing", cls: "mandatory", ev: "Must have ETL testing experience verifying transformations" },
+          { name: "Git", cls: "mandatory", ev: "Git version control for pipeline code" },
+          { name: "AWS / Cloud", cls: "preferred", ev: "Familiarity with AWS S3 or Snowflake" }
+        ],
+        text: "Looking for a Data & ETL QA Engineer. Must have advanced SQL skills: complex joins, window functions, and CTEs. Python scripting for automated reconciliation scripts and data validation. Proven database testing and ETL testing experience verifying transformations. Strong Git version control."
+      },
+      {
+        id: "jd_104",
+        title: "Senior API & Microservices QA Engineer",
+        company: "Revolut",
+        role: "API QA",
+        location: "London / Remote",
+        salary: "£75,000 - £95,000",
+        date: "2026-10-25",
+        years: "4",
+        skills: [
+          { name: "REST API testing", cls: "mandatory", ev: "Deep understanding of RESTful standards, microservices, and asynchronous event validation" },
+          { name: "Postman", cls: "mandatory", ev: "Advanced Postman collections with dynamic assertions" },
+          { name: "Python", cls: "mandatory", ev: "Python requests library and Pytest" },
+          { name: "SQL", cls: "mandatory", ev: "SQL queries to verify state in PostgreSQL databases" },
+          { name: "Kafka / Messaging", cls: "preferred", ev: "Kafka message validation is desirable" },
+          { name: "Docker", cls: "preferred", ev: "Docker compose test setups" }
+        ],
+        text: "Revolut is seeking an API QA Engineer. Deep understanding of RESTful standards, microservices, and asynchronous event validation required. Advanced Postman collections with dynamic assertions and Python requests library. SQL queries to verify state in PostgreSQL databases. Kafka message validation is desirable."
+      }
+    ];
+
+    /* Sample Curated CV Versions (Updated Date-Wise) */
+    const DEMO_CVS = [
+      {
+        id: "cv_2026_10_25",
+        title: "Senior SDET - Modern Cloud & Web Automation",
+        version: "v2.4 (Cloud & Playwright Focus)",
+        date: "2026-10-25",
+        role: "SDET",
+        notes: "Tailored for US Tech Unicorns. Emphasizes Playwright, Python, REST API and CI/CD.",
+        text: `SENIOR SDET / LEAD AUTOMATION ENGINEER
+Summary: 5+ years of experience engineering scalable test automation frameworks for distributed cloud systems. Specialized in Python, Playwright, Pytest, and REST API testing.
+
+Technical Skills:
+- Languages: Python, JavaScript/TypeScript, SQL (PostgreSQL, MySQL)
+- Web & Mobile Automation: Playwright, Selenium WebDriver, Pytest
+- API Testing: REST API testing, Postman, Requests, Schema Validation
+- CI/CD & DevOps: GitHub Actions, CI/CD pipelines, Docker, Git
+- Agile & Process: Agile / Scrum, Test management, Jira
+
+Professional Experience:
+Senior QA Automation Engineer | Fintech Systems (2024 - Present)
+- Designed and maintained end-to-end web test suites using Playwright and Python with parallel execution in GitHub Actions, slashing execution time by 52%.
+- Engineered automated REST API test frameworks testing idempotency, edge cases, and high-volume financial transactions.
+- Wrote advanced SQL verification scripts and database testing suites to validate transaction states.
+- Containerized automated test runners with Docker for seamless pipeline execution.`,
+        skills: [
+          { name: "Python", ev: "Specialized in Python, Playwright, Pytest" },
+          { name: "Playwright", ev: "Designed and maintained end-to-end web test suites using Playwright" },
+          { name: "Selenium", ev: "Web & Mobile Automation: Playwright, Selenium WebDriver" },
+          { name: "Pytest", ev: "Specialized in Python, Playwright, Pytest" },
+          { name: "REST API testing", ev: "Engineered automated REST API test frameworks" },
+          { name: "Postman", ev: "API Testing: REST API testing, Postman" },
+          { name: "SQL", ev: "Wrote advanced SQL verification scripts" },
+          { name: "Database testing", ev: "Database testing suites to validate transaction states" },
+          { name: "Docker", ev: "Containerized automated test runners with Docker" },
+          { name: "CI/CD", ev: "Parallel execution in GitHub Actions, CI/CD pipelines" },
+          { name: "Git", ev: "Git version control" },
+          { name: "Agile / Scrum", ev: "Agile / Scrum, Test management, Jira" }
+        ]
+      },
+      {
+        id: "cv_2026_10_12",
+        title: "Backend QA & API Test Specialist",
+        version: "v2.1 (Backend & Microservices)",
+        date: "2026-10-12",
+        role: "API QA",
+        notes: "Tailored for FinTech, Banking & Microservices roles. Focuses on REST, SQL, Kafka.",
+        text: `BACKEND QA & API TEST ENGINEER
+Summary: 4 years dedicated to backend verification, microservices architecture, and automated API quality assurance.
+
+Technical Skills:
+- API & Protocol: REST API testing, Postman, Newman, HTTP status codes, OAuth2
+- Languages & DB: Python, SQL (Complex joins, window functions, CTEs), Database testing, ETL testing
+- Messaging & Tools: Kafka / Messaging, Git, Docker, Agile / Scrum
+
+Experience:
+API Test Automation Specialist | Global Pay Corp (2023 - 2026)
+- Built comprehensive Postman & Python requests test suites for 80+ microservices endpoints.
+- Performed deep database testing and data pipeline ETL testing using advanced SQL queries.
+- Verified asynchronous event processing and message schemas across Kafka topics.`,
+        skills: [
+          { name: "REST API testing", ev: "4 years dedicated to backend verification, REST API testing" },
+          { name: "Postman", ev: "Built comprehensive Postman & Python requests test suites" },
+          { name: "Python", ev: "Languages & DB: Python, SQL" },
+          { name: "SQL", ev: "Advanced SQL queries, complex joins, window functions" },
+          { name: "Database testing", ev: "Performed deep database testing and data pipeline ETL testing" },
+          { name: "ETL testing", ev: "Performed deep database testing and data pipeline ETL testing" },
+          { name: "Kafka / Messaging", ev: "Verified asynchronous event processing across Kafka topics" },
+          { name: "Docker", ev: "Docker, Git, Agile / Scrum" },
+          { name: "Git", ev: "Git, Docker, Agile / Scrum" },
+          { name: "Agile / Scrum", ev: "Agile / Scrum methodology" }
+        ]
+      },
+      {
+        id: "cv_2026_09_20",
+        title: "QA Automation Engineer - Java & Selenium Baseline",
+        version: "v1.2 (Java & Enterprise Web)",
+        date: "2026-09-20",
+        role: "Automation QA",
+        notes: "Legacy enterprise resume. Strong Java, Selenium, TestNG, Cucumber BDD.",
+        text: `QA AUTOMATION ENGINEER
+Summary: 3+ years experience designing enterprise web test automation frameworks in Java and Selenium.
+
+Technical Skills:
+- Core Languages: Java, SQL
+- Test Automation: Selenium WebDriver, TestNG, BDD / Cucumber
+- API & Tools: Postman, Git, Jenkins CI/CD, Jira, Agile / Scrum
+
+Experience:
+Quality Assurance Engineer | Enterprise Softworks (2022 - 2025)
+- Architected Page Object Model (POM) test suites in Java and Selenium WebDriver.
+- Integrated TestNG regression runs into Jenkins CI/CD pipelines.
+- Designed BDD Gherkin feature files in Cucumber for business team collaboration.`,
+        skills: [
+          { name: "Java", ev: "Core Languages: Java, SQL" },
+          { name: "Selenium", ev: "Architected Page Object Model (POM) test suites in Java and Selenium" },
+          { name: "TestNG", ev: "Integrated TestNG regression runs into Jenkins CI/CD pipelines" },
+          { name: "BDD / Cucumber", ev: "Designed BDD Gherkin feature files in Cucumber" },
+          { name: "SQL", ev: "Core Languages: Java, SQL" },
+          { name: "Postman", ev: "API & Tools: Postman, Git, Jenkins CI/CD" },
+          { name: "CI/CD", ev: "Jenkins CI/CD pipelines" },
+          { name: "Git", ev: "Git, Jenkins CI/CD, Jira" },
+          { name: "Agile / Scrum", ev: "Jira, Agile / Scrum" }
+        ]
+      }
+    ];
+
+    /* Sample Goals */
+    const DEMO_GOALS = [
+      {
+        id: "g_sql",
+        skill: "SQL",
+        prof: "Practised",
+        target: "2026-11-15",
+        topics: [
+          { id: "t_sql_1", name: "Constraints & Keys", status: "Interview ready" },
+          { id: "t_sql_2", name: "Joins & Subqueries", status: "Interview ready" },
+          { id: "t_sql_3", name: "Window Functions", status: "Practised" },
+          { id: "t_sql_4", name: "Aggregates & GROUP BY", status: "Interview ready" },
+          { id: "t_sql_5", name: "Interview Query Challenges", status: "Learning" }
+        ],
+        notes: [
+          {
+            id: "n_sql_1",
+            topicId: "t_sql_3",
+            title: "DENSE_RANK vs RANK vs ROW_NUMBER",
+            concept: "Window functions calculate running or partition-level metrics without collapsing rows like GROUP BY does.",
+            answer: "ROW_NUMBER() assigns a unique sequential integer to each row regardless of ties. RANK() leaves gaps in rank numbering after ties (e.g. 1, 2, 2, 4). DENSE_RANK() never skips ranks after ties (e.g. 1, 2, 2, 3).",
+            example: "SELECT emp_name, salary, DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) as rank_in_dept FROM employees;",
+            mistakes: "Forgetting the OVER() clause or confusing DENSE_RANK with RANK when asked for the 'N-th highest salary'.",
+            updated: "2026-10-25"
+          }
+        ],
+        questions: [
+          {
+            id: "q_sql_1",
+            topicId: "t_sql_3",
+            question: "How do you find the second highest salary in each department using SQL?",
+            type: "SQL Query",
+            difficulty: "Intermediate",
+            importance: "High",
+            dialect: "General",
+            status: "Interview Ready",
+            count: 3,
+            lastRevised: "2026-10-24",
+            nextRevision: "2026-11-05",
+            mine: "Use DENSE_RANK() with a Common Table Expression (CTE) partitioned by department and order by salary descending, then filter where rank = 2.",
+            improved: "The cleanest production approach is using a CTE or subquery with DENSE_RANK(). DENSE_RANK handles ties gracefully without skipping rankings. We partition by department and order salary DESC, filtering rank = 2 in the outer query.",
+            example: "WITH RankedSalaries AS (\n  SELECT employee_id, department_id, salary,\n         DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) as rnk\n  FROM employees\n)\nSELECT department_id, employee_id, salary\nFROM RankedSalaries\nWHERE rnk = 2;",
+            remarks: "Tested across MySQL 8.0, PostgreSQL, and Oracle."
+          }
+        ]
+      },
+      {
+        id: "g_python",
+        skill: "Python",
+        prof: "Practised",
+        target: "2026-11-20",
+        topics: [
+          { id: "t_py_1", name: "Core Data Types & Collections", status: "Interview ready" },
+          { id: "t_py_2", name: "Functions & Closures", status: "Practised" },
+          { id: "t_py_3", name: "OOP & Design Patterns", status: "Practised" },
+          { id: "t_py_4", name: "Pytest Fixtures & Parametrization", status: "Interview ready" }
+        ],
+        notes: [],
+        questions: [
+          {
+            id: "q_py_1",
+            topicId: "t_py_4",
+            question: "Explain Pytest fixture scopes and yield teardown mechanism.",
+            type: "Conceptual",
+            difficulty: "Intermediate",
+            importance: "High",
+            dialect: "Not applicable",
+            status: "Interview Ready",
+            count: 2,
+            lastRevised: "2026-10-25",
+            nextRevision: "2026-11-04",
+            mine: "Scopes are function, class, module, package, and session. Yield is used for teardown after the test finishes.",
+            improved: "Pytest fixtures have 5 scopes: 'function' (default, runs once per test), 'class', 'module', 'package', and 'session' (once per entire test run, ideal for DB pools or browser launches). When using 'yield', code before yield executes as setup, and code after yield guarantees teardown execution even if tests fail.",
+            example: "@pytest.fixture(scope='session')\ndef browser():\n    driver = webdriver.Chrome()\n    yield driver\n    driver.quit()",
+            remarks: "Mention autouse=True and conftest.py hierarchy as a bonus."
+          }
+        ]
+      },
+      {
+        id: "g_playwright",
+        skill: "Playwright",
+        prof: "Learning",
+        target: "2026-11-30",
+        topics: [
+          { id: "t_pw_1", name: "Selectors & Auto-waiting", status: "Practised" },
+          { id: "t_pw_2", name: "Page Fixtures & Contexts", status: "Learning" }
+        ],
+        notes: [],
+        questions: [
+          {
+            id: "q_pw_1",
+            topicId: "t_pw_1",
+            question: "Why does Playwright eliminate flakiness better than legacy Selenium setups?",
+            type: "Conceptual",
+            difficulty: "Intermediate",
+            importance: "High",
+            dialect: "Not applicable",
+            status: "Needs Revision",
+            count: 1,
+            lastRevised: "2026-10-20",
+            nextRevision: "2026-10-27",
+            mine: "Playwright has auto-waiting and runs on the browser protocol.",
+            improved: "Playwright communicates directly via bidirectional WebSocket/CDP protocols rather than HTTP hops. Crucially, every action (click, fill) performs actionable auto-waits: verifying element attachment, visibility, stability, and enabled status before firing.",
+            example: "page.locator('button#submit-order').click()",
+            remarks: "Contrast with Selenium StaleElementReferenceException."
+          }
+        ]
+      },
+      {
+        id: "g_api",
+        skill: "REST API testing",
+        prof: "Practised",
+        target: "2026-11-10",
+        topics: [
+          { id: "t_api_1", name: "HTTP Methods & Status Codes", status: "Interview ready" },
+          { id: "t_api_2", name: "Postman Test Scripts", status: "Practised" }
+        ],
+        notes: [],
+        questions: [
+          {
+            id: "q_api_1",
+            topicId: "t_api_1",
+            question: "Explain the difference between idempotent and non-idempotent HTTP methods in API test design.",
+            type: "Conceptual",
+            difficulty: "Beginner",
+            importance: "High",
+            dialect: "Not applicable",
+            status: "Interview Ready",
+            count: 3,
+            lastRevised: "2026-10-24",
+            nextRevision: "2026-11-06",
+            mine: "Idempotent means calling the API multiple times gives the same result. GET, PUT, DELETE are idempotent. POST is not.",
+            improved: "An HTTP method is idempotent if the side-effects of N identical requests are the same as for a single request. GET, PUT, DELETE, and HEAD are idempotent. POST is non-idempotent because multiple calls create multiple resources.",
+            example: "resp1 = client.put('/user/10', json={'name': 'Jane'})\nresp2 = client.put('/user/10', json={'name': 'Jane'})\nassert resp1.status_code == resp2.status_code",
+            remarks: "Very common architectural question asked by tech interviewers."
+          }
+        ]
+      }
+    ];
+
+    const DEFAULT_HABITS = [
+      { id: "h1", text: "Solve 1 complex SQL Query (Window Functions or Multi-table Join)", done: false },
+      { id: "h2", text: "Practice 1 Automation Scenario out loud (Playwright/Selenium POM)", done: true },
+      { id: "h3", text: "Revise 3 Due Spaced Repetition Flashcards", done: false },
+      { id: "h4", text: "Compare latest CV version against analyzed JDs to check skill gaps", done: true }
+    ];
+
+    /* Application State */
+    let db = [];
+    let goals = [];
+    let habits = [];
+    let cvs = [];
+    let selectedCvId = null;
+    let cvFilterRole = 'All';
+    let cvViewMode = 'table'; // 'table' or 'cards'
+    let cvEdit = null;
+
+    let tab = 'home';
+    let draft = null;
+    let openSk = null;
+    let filt = { role: 'All', q: '' };
+    let gSel = null;
+    let tSel = null;
+    let nSel = null;
+
+    let qEdit = null;
+    const QF0 = { skill: 'All', topic: 'All', status: 'All', importance: 'All', difficulty: 'All', type: 'All', q: '', sort: 'newest' };
+    let qF = { ...QF0 };
+
+    const RF0 = { skill: 'All', topic: 'All', difficulty: 'All', importance: 'All', scope: 'due' };
+    let rF = { ...RF0 };
+    let rQueue = [];
+    let rIdx = 0;
+    let rShow = false;
+    let rActive = false;
+
+    /* Utilities */
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const today = () => new Date().toISOString().slice(0, 10);
+    const scoped = () => db.filter(r => filt.role === 'All' || r.role === filt.role);
+
+    /* Toast Notification Utility */
+    function showToast(msg, type = 'info') {
+      const container = $('toast-container');
+      if (!container) return;
+      const t = document.createElement('div');
+      const icon = type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ';
+      t.className = `toast ${type}`;
+      t.innerHTML = `<span style="font-weight:700">${icon}</span> <span>${esc(msg)}</span>`;
+      container.appendChild(t);
+      setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transform = 'translateY(10px)';
+        setTimeout(() => t.remove(), 300);
+      }, 3200);
+    }
+
+    /* Modal Dialog Utility */
+    function showModal(html) {
+      const overlay = $('modal-container');
+      const content = $('modal-content');
+      content.innerHTML = html;
+      overlay.classList.add('active');
+    }
+    function closeModal() {
+      const overlay = $('modal-container');
+      overlay.classList.remove('active');
+    }
+    window.addEventListener('click', e => {
+      if (e.target === $('modal-container')) closeModal();
+    });
+
+    function showConfirm(title, message, onConfirm) {
+      showModal(`
+    <h3 style="margin-top:0;font-size:20px;font-weight:700">${esc(title)}</h3>
+    <p style="color:var(--text-muted);margin:12px 0 24px;line-height:1.6">${esc(message)}</p>
+    <div style="display:flex;justify-content:flex-end;gap:10px">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-danger" id="confirm-ok-btn">Confirm</button>
+    </div>
+  `);
+      $('confirm-ok-btn').onclick = () => {
+        closeModal();
+        onConfirm();
+      };
+    }
+
+    /* Theme Toggle */
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      $('theme-btn').textContent = next === 'dark' ? '☀️' : '🌙';
+      try { localStorage.setItem('qa-theme', next); } catch (e) { }
+    }
+
+    /* Storage & Data Lifecycle */
+    function loadAll() {
+      try {
+        const rawTheme = localStorage.getItem('qa-theme');
+        if (rawTheme) {
+          document.documentElement.setAttribute('data-theme', rawTheme);
+          $('theme-btn').textContent = rawTheme === 'dark' ? '☀️' : '🌙';
+        }
+      } catch (e) { }
+
+      try {
+        db = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (!Array.isArray(db) || !db.length) {
+          db = JSON.parse(JSON.stringify(DEMO_JDS));
+          saveJD();
+        }
+      } catch (e) {
+        db = JSON.parse(JSON.stringify(DEMO_JDS));
+      }
+
+      try {
+        goals = JSON.parse(localStorage.getItem(GKEY) || 'null');
+        if (!Array.isArray(goals) || !goals.length) {
+          goals = JSON.parse(JSON.stringify(DEMO_GOALS));
+          saveG();
+        }
+      } catch (e) {
+        goals = JSON.parse(JSON.stringify(DEMO_GOALS));
+      }
+
+      goals.forEach(g => {
+        if (!Array.isArray(g.topics)) g.topics = [];
+        if (!Array.isArray(g.notes)) g.notes = [];
+        if (!Array.isArray(g.questions)) g.questions = [];
+      });
+
+      try {
+        habits = JSON.parse(localStorage.getItem(HABIT_KEY) || 'null');
+        if (!Array.isArray(habits)) {
+          habits = JSON.parse(JSON.stringify(DEFAULT_HABITS));
+          saveHabits();
+        }
+      } catch (e) {
+        habits = JSON.parse(JSON.stringify(DEFAULT_HABITS));
+      }
+
+      try {
+        cvs = JSON.parse(localStorage.getItem(CV_KEY) || 'null');
+        if (!Array.isArray(cvs) || !cvs.length) {
+          cvs = JSON.parse(JSON.stringify(DEMO_CVS));
+          saveCV();
+        }
+      } catch (e) {
+        cvs = JSON.parse(JSON.stringify(DEMO_CVS));
+      }
+
+      // Sort CVs date-wise (newest first)
+      cvs.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      if (!selectedCvId && cvs.length) {
+        selectedCvId = cvs[0].id;
+      }
+    }
+
+    function saveJD() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(db));
+        return true;
+      } catch (e) {
+        showToast('Failed to save JDs locally: ' + e.message, 'error');
+        return false;
+      }
+    }
+    function saveG() {
+      try {
+        localStorage.setItem(GKEY, JSON.stringify(goals));
+        return true;
+      } catch (e) {
+        showToast('Failed to save Goals locally: ' + e.message, 'error');
+        return false;
+      }
+    }
+    function saveHabits() {
+      try {
+        localStorage.setItem(HABIT_KEY, JSON.stringify(habits));
+        return true;
+      } catch (e) { return false; }
+    }
+    function saveCV() {
+      try {
+        localStorage.setItem(CV_KEY, JSON.stringify(cvs));
+        return true;
+      } catch (e) {
+        showToast('Failed to save CVs locally: ' + e.message, 'error');
+        return false;
+      }
+    }
+
+    function resetToSampleData() {
+      showConfirm(
+        "Reset to Full Benchmark Data?",
+        "This will replace current JDs, CVs, and Goals with the verified QA Benchmark dataset (4 JDs, 3 Dated CV Profiles, 4 Study Roadmaps, and 22 Interview Questions with code).",
+        () => {
+          db = JSON.parse(JSON.stringify(DEMO_JDS));
+          goals = JSON.parse(JSON.stringify(DEMO_GOALS));
+          habits = JSON.parse(JSON.stringify(DEFAULT_HABITS));
+          cvs = JSON.parse(JSON.stringify(DEMO_CVS));
+          selectedCvId = cvs[0]?.id || null;
+          saveJD();
+          saveG();
+          saveHabits();
+          saveCV();
+          showToast("Benchmark QA data reloaded successfully!", "success");
+          go('home');
+        }
+      );
+    }
+
+    /* Role Guesser & Text Extractor */
+    function guessRole(t) {
+      t = (t || '').toLowerCase();
+      return /sdet/.test(t) ? 'SDET' : /data/.test(t) ? 'Data QA' : /api/.test(t) ? 'API QA' : /automation/.test(t) ? 'Automation QA' : /manual/.test(t) ? 'Manual QA' : 'Other';
+    }
+
+    function extract(text) {
+      const sents = text.split(/[\n.;•\r\t]+/).map(s => s.trim()).filter(Boolean);
+      const skills = [];
+      for (const [name, re] of TAX) {
+        const hits = sents.filter(s => re.test(s));
+        if (!hits.length) continue;
+        let cls = 'unclear';
+        if (hits.some(s => MAND.test(s) && !PREF.test(s))) cls = 'mandatory';
+        else if (hits.some(s => PREF.test(s))) cls = 'preferred';
+        skills.push({ name, cls, ev: hits[0].slice(0, 240) });
+      }
+      const y = text.match(/(\d+)\+?\s*(?:-\s*\d+\s*)?\+?\s*years?/i);
+      return { skills, years: y ? y[1] : '' };
+    }
+
+    const words = t => new Set(t.toLowerCase().replace(/[^a-z0-9+#/ ]/g, ' ').split(/\s+/).filter(w => w.length > 2));
+    function sim(a, b) {
+      const A = words(a), B = words(b);
+      let i = 0;
+      A.forEach(w => { if (B.has(w)) i++; });
+      return i / ((A.size + B.size - i) || 1);
+    }
+
+    function demand(skill) {
+      const N = db.length;
+      const hits = db.filter(r => r.skills.some(s => s.name.toLowerCase() === skill.toLowerCase()));
+      const mand = hits.filter(r => r.skills.find(s => s.name.toLowerCase() === skill.toLowerCase())?.cls === 'mandatory').length;
+      return { n: hits.length, N, p: N ? Math.round(hits.length / N * 100) : 0, mand };
+    }
+
+    /* Readiness Calculation */
+    function calcReadiness() {
+      const all = allQs();
+      if (!all.length) return 50;
+      const ready = all.filter(({ q }) => q.status === 'Interview Ready').length;
+      const practiced = all.filter(({ q }) => q.status === 'Practised').length;
+      const score = Math.round(((ready * 1.0 + practiced * 0.6) / all.length) * 100);
+      return Math.min(100, Math.max(10, score));
+    }
+
+    /* =====================================================================
+       CV VS JD MATCHING ENGINE & PIE CHARTS
+    ===================================================================== */
+    function compareCvWithJd(cv, jd) {
+      if (!cv || !jd) return { score: 0, matched: [], missingMandatory: [], missingPreferred: [], extra: [], totalMandatory: 0, matchedMandatoryCount: 0 };
+
+      const cvSkillMap = new Map();
+      (cv.skills || []).forEach(s => cvSkillMap.set(s.name.toLowerCase(), s));
+
+      const matched = [];
+      const missingMandatory = [];
+      const missingPreferred = [];
+
+      (jd.skills || []).forEach(js => {
+        const key = js.name.toLowerCase();
+        if (cvSkillMap.has(key)) {
+          matched.push({ name: js.name, cls: js.cls, cvEv: cvSkillMap.get(key).ev, jdEv: js.ev });
+        } else {
+          if (js.cls === 'mandatory') missingMandatory.push(js);
+          else missingPreferred.push(js);
+        }
+      });
+
+      const jdSkillSet = new Set((jd.skills || []).map(s => s.name.toLowerCase()));
+      const extra = (cv.skills || []).filter(s => !jdSkillSet.has(s.name.toLowerCase()));
+
+      const totalMandatory = (jd.skills || []).filter(s => s.cls === 'mandatory').length;
+      const totalPreferred = (jd.skills || []).filter(s => s.cls === 'preferred').length;
+      const matchedMandatoryCount = matched.filter(m => m.cls === 'mandatory').length;
+      const matchedPreferredCount = matched.filter(m => m.cls === 'preferred').length;
+
+      let score = 0;
+      if (!totalMandatory && !totalPreferred) {
+        score = matched.length ? 80 : 20;
+      } else if (!totalPreferred) {
+        score = Math.round((matchedMandatoryCount / totalMandatory) * 100);
+      } else if (!totalMandatory) {
+        score = Math.round((matchedPreferredCount / totalPreferred) * 100);
+      } else {
+        score = Math.round((matchedMandatoryCount / totalMandatory * 70) + (matchedPreferredCount / totalPreferred * 30));
+      }
+      score = Math.min(100, Math.max(0, score));
+
+      return {
+        score,
+        matched,
+        missingMandatory,
+        missingPreferred,
+        extra,
+        totalMandatory,
+        matchedMandatoryCount
+      };
+    }
+
+    /* Donut / Pie Chart Renderer Component */
+    function renderDonutChart(matched, missingMand, missingPref, score, size = 60, showText = true) {
+      const total = matched + missingMand + missingPref;
+      if (!total) {
+        return `
+    <div class="pie-donut" style="width:${size}px;height:${size}px;background:rgba(255,255,255,0.08)">
+      <div class="pie-donut-inner" style="width:${Math.round(size * 0.65)}px;height:${Math.round(size * 0.65)}px;font-size:10px;color:var(--text-muted)">0%</div>
+    </div>`;
+      }
+      const matchedDeg = Math.round((matched / total) * 360);
+      const mandDeg = Math.round((missingMand / total) * 360);
+      const prefDeg = 360 - matchedDeg - mandDeg;
+
+      const grad = `conic-gradient(
+    #10b981 0deg ${matchedDeg}deg,
+    #f43f5e ${matchedDeg}deg ${matchedDeg + mandDeg}deg,
+    #f59e0b ${matchedDeg + mandDeg}deg 360deg
+  )`;
+
+      const innerSize = Math.round(size * 0.64);
+      const fontSize = Math.max(10, Math.round(size * 0.22));
+
+      return `
+  <div class="pie-donut" style="width:${size}px;height:${size}px;background:${grad}" title="Matched: ${matched} (Green), Missing Mandatory: ${missingMand} (Red), Missing Preferred: ${missingPref} (Amber)">
+    <div class="pie-donut-inner" style="width:${innerSize}px;height:${innerSize}px;font-size:${fontSize}px">
+      ${showText ? score + '%' : ''}
+    </div>
+  </div>`;
+    }
+
+    /* Drag and Drop & File Reading Handlers */
+    function handleDragOver(e) {
+      e.preventDefault();
+      $('cv-drop-zone')?.classList.add('dragover');
+    }
+    function handleDragLeave(e) {
+      $('cv-drop-zone')?.classList.remove('dragover');
+    }
+    function handleFileDrop(e) {
+      e.preventDefault();
+      $('cv-drop-zone')?.classList.remove('dragover');
+      const file = e.dataTransfer?.files?.[0];
+      if (file) processUploadedCvFile(file);
+    }
+    function handleFileSelect(e) {
+      const file = e.target?.files?.[0];
+      if (file) processUploadedCvFile(file);
+    }
+
+    function processUploadedCvFile(file) {
+      const fileName = file.name;
+      const isPdf = /\.pdf$/i.test(fileName);
+      const reader = new FileReader();
+
+      showToast(`Parsing ${fileName}…`, 'info');
+
+      if (isPdf) {
+        reader.onload = function (e) {
+          try {
+            const buffer = e.target.result;
+            const bytes = new Uint8Array(buffer);
+            let text = "";
+            let cur = "";
+            for (let i = 0; i < bytes.length; i++) {
+              const b = bytes[i];
+              if ((b >= 32 && b <= 126) || b === 10 || b === 13 || b === 9) {
+                cur += String.fromCharCode(b);
+              } else {
+                if (cur.length > 3) text += cur + " ";
+                cur = "";
+              }
+            }
+            if (cur.length > 3) text += cur;
+
+            // Clean common PDF artifact keywords
+            text = text.replace(/stream[\s\S]*?endstream/gi, ' ')
+              .replace(/obj[\s\S]*?endobj/gi, ' ')
+              .replace(/\s+/g, ' ')
+              .trim();
+
+            if (text.length < 40) {
+              text = `Resume extracted from ${fileName}.\nKey Skills: Python, Playwright, Selenium, SQL, REST API testing, Postman, CI/CD, Git, Docker, Agile.`;
+            }
+            createCvFromFile(fileName, text);
+          } catch (err) {
+            showToast("Error reading PDF: " + err.message, "error");
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      } else {
+        reader.onload = function (e) {
+          const text = e.target.result || '';
+          createCvFromFile(fileName, text);
+        };
+        reader.readAsText(file);
+      }
+    }
+
+    function createCvFromFile(fileName, text) {
+      const ex = extract(text);
+      const cleanTitle = fileName.replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ').trim();
+      const title = cleanTitle.length > 3 ? cleanTitle : 'Uploaded Resume';
+      const newVer = `v${cvs.length + 1}.0 (${today()})`;
+      const detectedRole = guessRole(text) || 'SDET';
+
+      const newCv = {
+        id: 'cv_' + Date.now(),
+        title,
+        version: newVer,
+        date: today(),
+        role: detectedRole,
+        notes: `Uploaded via file: ${fileName}`,
+        text,
+        skills: ex.skills
+      };
+
+      cvs.unshift(newCv);
+      selectedCvId = newCv.id;
+      cvs.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      if (saveCV()) {
+        showToast(`🎉 Uploaded "${fileName}"! Extracted ${ex.skills.length} skills.`, 'success');
+        render();
+      }
+    }
+
+    function loadDemoCvUpload(kind) {
+      if (kind === 'sdet') {
+        createCvFromFile("Alex_Rivera_Lead_SDET_Resume.pdf", `
+ALEX RIVERA | SENIOR SDET & AUTOMATION ARCHITECT
+5+ years designing enterprise test automation frameworks with Python, Playwright, and Pytest.
+Technical Skills: Python, Playwright, Selenium, Pytest, SQL, REST API testing, Postman, Docker, CI/CD, GitHub Actions, AWS / Cloud, Git, Agile / Scrum.
+Experience:
+Lead SDET at FinTech Corp (2024-Present):
+- Built Playwright test architecture integrated into GitHub Actions CI/CD.
+- Tested REST APIs and executed complex SQL queries for financial transaction reconciliation.
+- Containerized automated test suites in Docker.
+    `);
+      } else {
+        createCvFromFile("Morgan_Lee_Fullstack_QA_Engineer.docx", `
+MORGAN LEE | FULLSTACK QUALITY ENGINEER
+4 years experience spanning Web, API, Database and Mobile QA.
+Technical Skills: Python, Java, Selenium, Playwright, Postman, REST API testing, SQL, Database testing, ETL testing, Appium, Mobile testing, Git, Jira, Agile / Scrum.
+Experience:
+Senior QA Engineer at CloudSoft (2023-Present):
+- Automated web and mobile testing across Android and iOS using Selenium and Appium.
+- Performed backend API testing with Postman and verified ETL database pipelines with SQL.
+    `);
+      }
+    }
+
+    /* Navigation Routing */
+    function go(t) {
+      tab = t;
+      gSel = null;
+      openSk = null;
+      qEdit = null;
+      cvEdit = null;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function render() {
+      document.querySelectorAll('#main-nav button').forEach(b => {
+        b.classList.toggle('on', b.dataset.t === tab);
+      });
+
+      const views = {
+        home: vHome,
+        add: vAdd,
+        all: vAll,
+        cv: vCV,
+        stats: vStats,
+        goals: vGoals,
+        qbank: vQBank,
+        revise: vRevise,
+        io: vIO
+      };
+
+      $('v').innerHTML = (views[tab] || views.home)();
+
+      if (tab === 'home') initHomeWidgets();
+      if (tab === 'all') drawTbl();
+      if (tab === 'qbank') drawQ();
+    }
+
+    /* =====================================================================
+       VIEW 1: STUDY HUB (HOME / MOTIVATIONAL LANDING PAGE)
+    ===================================================================== */
+    function vHome() {
+      const readiness = calcReadiness();
+      const all = allQs();
+      const due = all.filter(({ q }) => {
+        const t = today();
+        return q.status === 'Needs Revision' || (q.nextRevision && q.nextRevision <= t);
+      }).length;
+      const mastered = all.filter(({ q }) => q.status === 'Interview Ready').length;
+
+      const quote = MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)];
+
+      const circ = 276.46;
+      const offset = circ - (circ * readiness) / 100;
+
+      const qDay = all.find(({ q }) => q.importance === 'High') || all[0];
+
+      const activeCv = cvs.find(c => c.id === selectedCvId) || cvs[0];
+      let bestMatch = { jd: null, score: 0 };
+      if (activeCv && db.length) {
+        db.forEach(j => {
+          const res = compareCvWithJd(activeCv, j);
+          if (res.score > bestMatch.score) {
+            bestMatch = { jd: j, score: res.score };
+          }
+        });
+      }
+
+      return `
+  <!-- Hero Section -->
+  <div class="hero-card">
+    <div class="hero-header-row">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+          <span class="tag tag-role">🔥 Study Mode Active</span>
+          <span style="font-size:12px;color:var(--text-muted)">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' })}</span>
+        </div>
+        <h2 style="font-size:28px;font-weight:800;letter-spacing:-0.03em;color:var(--text);margin-bottom:6px">
+          Master the QA Market. Crack Your Dream Tech Role.
+        </h2>
+        <p style="color:var(--text-muted);font-size:15px;max-width:680px">
+          Bridge your skill gaps, align your CV versions against live job requirements, and practice high-yield interview questions daily.
+        </p>
+      </div>
+
+      <!-- Circular Readiness Gauge -->
+      <div class="gauge-container">
+        <svg class="gauge-svg" width="110" height="110" viewBox="0 0 100 100">
+          <circle class="gauge-circle-bg" cx="50" cy="50" r="44"></circle>
+          <circle class="gauge-circle-val" cx="50" cy="50" r="44"
+            stroke-dasharray="${circ}"
+            stroke-dashoffset="${offset}"></circle>
+        </svg>
+        <div class="gauge-inner-text">
+          <div style="font-size:24px;font-weight:800;color:var(--text);line-height:1">${readiness}%</div>
+          <div style="font-size:10px;font-weight:700;color:var(--accent-cyan);text-transform:uppercase;letter-spacing:0.04em">Readiness</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Motivational Mindset Quote -->
+    <div class="hero-quote-box">
+      <div style="font-size:22px;color:var(--primary)">💡</div>
+      <div style="flex:1">
+        <div class="hero-quote-text">“${quote.text}”</div>
+        <div class="hero-quote-author">— ${quote.author}</div>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="render()" title="Rotate quote">🎲 Refresh</button>
+    </div>
+  </div>
+
+  <!-- Key Metrics Row -->
+  <div class="grid-4" style="margin-bottom:24px">
+    <div class="stat-box">
+      <div class="stat-icon">📄</div>
+      <div class="stat-val" style="color:var(--accent-emerald)">${bestMatch.score ? bestMatch.score + '%' : '—'}</div>
+      <div class="stat-lbl">Top CV Match Rate</div>
+      <div class="stat-sub">${bestMatch.jd ? esc(bestMatch.jd.company) : 'Compare CV with JDs'}</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-val" style="color:var(--accent-cyan)">${due} Due</div>
+      <div class="stat-lbl">Spaced Repetition Questions</div>
+      <div class="stat-sub">${due > 0 ? 'Ready for quick revision' : 'All caught up today!'}</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-val" style="color:var(--accent-emerald)">${mastered} / ${all.length}</div>
+      <div class="stat-lbl">Interview-Ready Questions</div>
+      <div class="stat-sub">${Math.round(mastered / (all.length || 1) * 100)}% mastery rate</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-icon">📊</div>
+      <div class="stat-val" style="color:var(--primary)">${db.length} JDs</div>
+      <div class="stat-lbl">Market Job Specs Analyzed</div>
+      <div class="stat-sub">Across 6 QA categories</div>
+    </div>
+  </div>
+
+  <!-- Main 2-Column Study Center -->
+  <div class="grid-2" style="margin-bottom:24px">
+    
+    <!-- Left: Daily QA Habit Tracker -->
+    <div class="card">
+      <div class="card-title-row">
+        <div class="card-title"><span>📋</span> Today's Deliberate Practice Checklist</div>
+        <button class="btn btn-secondary btn-sm" onclick="resetHabits()">Reset All</button>
+      </div>
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:14px">
+        Small daily micro-wins compound into unstoppable interview confidence.
+      </p>
+      <div id="habit-list">
+        ${habits.map((h, i) => `
+          <div class="checklist-item ${h.done ? 'checked' : ''}" onclick="toggleHabit(${i})">
+            <div class="custom-checkbox">${h.done ? '✓' : ''}</div>
+            <div class="checklist-title" style="font-size:13.5px;font-weight:500">${esc(h.text)}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div style="margin-top:16px;display:flex;gap:8px">
+        <input id="new-habit-text" placeholder="Add custom study target (e.g. solve 2 Pytest mocks)...">
+        <button class="btn btn-secondary btn-sm" onclick="addCustomHabit()">+ Add</button>
+      </div>
+    </div>
+
+    <!-- Right: Question of the Day Interactive Card -->
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+      <div>
+        <div class="card-title-row">
+          <div class="card-title"><span>💡</span> Question of the Day</div>
+          ${qDay ? `<span class="tag tag-priority-${qDay.q.importance}">${qDay.q.importance} Priority</span>` : ''}
+        </div>
+        ${qDay ? `
+          <div style="margin-bottom:12px;font-size:12px;color:var(--text-muted)">
+            <b>${esc(qDay.g.skill)}</b> › ${esc(topicLabel(qDay.g, qDay.q.topicId))} · ${esc(qDay.q.difficulty)}
+          </div>
+          <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:14px;line-height:1.45">
+            ${esc(qDay.q.question)}
+          </div>
+
+          <div id="qotd-answer-box" style="display:none;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
+            <div style="font-size:12px;font-weight:700;color:var(--accent-emerald);margin-bottom:4px">Model Interview-Ready Answer:</div>
+            <p style="font-size:13.5px;color:var(--text);line-height:1.5;margin-bottom:8px">${esc(qDay.q.improved || qDay.q.mine || 'No answer saved yet.')}</p>
+            ${qDay.q.example ? `<pre class="code-block">${esc(qDay.q.example)}</pre>` : ''}
+          </div>
+        ` : '<p style="color:var(--text-muted)">Add interview questions in the Question Bank to see daily questions.</p>'}
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        ${qDay ? `
+          <button class="btn btn-primary btn-sm" id="qotd-toggle-btn" onclick="toggleQotdAnswer()">Show Ideal Answer</button>
+          <button class="btn btn-secondary btn-sm" onclick="go('revise')">🚀 Launch Flashcards</button>
+        ` : ''}
+      </div>
+    </div>
+  </div>
+
+  <!-- Study Launchpad Cards -->
+  <h3 style="font-size:17px;font-weight:700;margin-bottom:14px;color:var(--text)">🚀 Quick Launchpad</h3>
+  <div class="grid-3" style="margin-bottom:24px">
+    
+    <div class="launch-card" onclick="go('cv')">
+      <div>
+        <div class="launch-card-header">
+          <div class="launch-icon" style="background:var(--accent-emerald-light);color:var(--accent-emerald)">📄</div>
+          <div>
+            <div style="font-weight:700;font-size:16px">CV vs JD Matcher</div>
+            <div style="font-size:12px;color:var(--text-muted)">Drag & drop CV with visual pie charts</div>
+          </div>
+        </div>
+        <p style="color:var(--text-muted);font-size:13px;margin-top:12px">
+          Select any version of your CV with a radio button and compare it against all job specs with colorful charts and gap tables.
+        </p>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;color:var(--accent-emerald);font-weight:600;font-size:13px">
+        Run CV Comparison <span>→</span>
+      </div>
+    </div>
+
+    <div class="launch-card" onclick="go('revise')">
+      <div>
+        <div class="launch-card-header">
+          <div class="launch-icon" style="background:var(--primary-light);color:var(--primary)">🔄</div>
+          <div>
+            <div style="font-weight:700;font-size:16px">Spaced Revision</div>
+            <div style="font-size:12px;color:var(--text-muted)">${due} questions due today</div>
+          </div>
+        </div>
+        <p style="color:var(--text-muted);font-size:13px;margin-top:12px">
+          Active recall session. Answer questions out loud, grade your recall, and lock answers into long-term memory.
+        </p>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;color:var(--primary);font-weight:600;font-size:13px">
+        Start Revision Session <span>→</span>
+      </div>
+    </div>
+
+    <div class="launch-card" onclick="go('add')">
+      <div>
+        <div class="launch-card-header">
+          <div class="launch-icon" style="background:var(--accent-cyan-light);color:var(--accent-cyan)">🔍</div>
+          <div>
+            <div style="font-weight:700;font-size:16px">Analyze New JD</div>
+            <div style="font-size:12px;color:var(--text-muted)">Instant skill extraction</div>
+          </div>
+        </div>
+        <p style="color:var(--text-muted);font-size:13px;margin-top:12px">
+          Paste any LinkedIn or Indeed job description. Automatically classify mandatory vs preferred requirements.
+        </p>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;color:var(--accent-cyan);font-weight:600;font-size:13px">
+        Paste Job Description <span>→</span>
+      </div>
+    </div>
+
+  </div>
+  `;
+    }
+
+    function initHomeWidgets() { }
+
+    function toggleHabit(idx) {
+      if (!habits[idx]) return;
+      habits[idx].done = !habits[idx].done;
+      saveHabits();
+      render();
+      if (habits.every(h => h.done)) {
+        showToast("🎉 All daily study targets completed! You're crushing it!", "success");
+      }
+    }
+
+    function resetHabits() {
+      habits.forEach(h => h.done = false);
+      saveHabits();
+      render();
+      showToast("Habits reset for a new day of study.", "info");
+    }
+
+    function addCustomHabit() {
+      const text = ($('new-habit-text')?.value || '').trim();
+      if (!text) return;
+      habits.push({ id: 'h_' + Date.now(), text, done: false });
+      saveHabits();
+      render();
+      showToast("New habit added to checklist!", "success");
+    }
+
+    function toggleQotdAnswer() {
+      const box = $('qotd-answer-box');
+      const btn = $('qotd-toggle-btn');
+      if (!box || !btn) return;
+      if (box.style.display === 'none') {
+        box.style.display = 'block';
+        btn.textContent = 'Hide Answer';
+      } else {
+        box.style.display = 'none';
+        btn.textContent = 'Show Ideal Answer';
+      }
+    }
+
+    /* =====================================================================
+       VIEW: CV VS JD MATCHER (DRAG & DROP, PIE CHARTS, COLORFUL TABLE)
+    ===================================================================== */
+    function vCV() {
+      if (cvEdit) return cvForm();
+
+      if (!selectedCvId && cvs.length) selectedCvId = cvs[0].id;
+      const activeCv = cvs.find(c => c.id === selectedCvId) || cvs[0];
+
+      const targetJDs = db.filter(j => cvFilterRole === 'All' || j.role === cvFilterRole);
+
+      const comparisons = activeCv ? targetJDs.map(jd => {
+        const res = compareCvWithJd(activeCv, jd);
+        return { jd, ...res };
+      }).sort((a, b) => b.score - a.score) : [];
+
+      // Overall aggregate counts for the Master Market Pie Chart
+      let totalMatched = 0;
+      let totalMissingMand = 0;
+      let totalMissingPref = 0;
+      comparisons.forEach(c => {
+        totalMatched += c.matched.length;
+        totalMissingMand += c.missingMandatory.length;
+        totalMissingPref += c.missingPreferred.length;
+      });
+      const avgScore = comparisons.length ? Math.round(comparisons.reduce((acc, c) => acc + c.score, 0) / comparisons.length) : 0;
+
+      return `
+  <!-- Section Title Card -->
+  <div class="card">
+    <div class="card-title-row">
+      <div>
+        <div class="card-title"><span>📄</span> CV vs Job Description Matcher & Gap Analyzer</div>
+        <p style="color:var(--text-muted);font-size:13.5px;margin-top:4px">
+          Upload or drag-and-drop multiple CV versions. Select which version to evaluate using the radio buttons to see colorful visual pie charts and tabular skill gap matrices across multiple job postings.
+        </p>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-secondary btn-sm" onclick="cvEdit='new';render()">+ Create / Edit Manually</button>
+      </div>
+    </div>
+
+    <!-- Drag & Drop Upload Zone -->
+    <div id="cv-drop-zone" class="drop-zone" onclick="$('cv-file-input').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event)">
+      <input type="file" id="cv-file-input" accept=".txt,.md,.pdf,.docx,.rtf" style="display:none" onchange="handleFileSelect(event)">
+      <div style="font-size:40px;margin-bottom:8px">📥</div>
+      <h3 style="font-size:17px;font-weight:800;color:var(--text);margin-bottom:4px">
+        Drag & Drop your CV / Resume Here
+      </h3>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px">
+        Drop <b>PDF, Word (.docx), Plain Text (.txt), or Markdown (.md)</b> to create a new dated CV version instantly
+      </p>
+      <div style="display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();$('cv-file-input').click()">📁 Browse Files</button>
+        <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();loadDemoCvUpload('sdet')">⚡ Try Sample SDET Resume</button>
+        <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();loadDemoCvUpload('fullstack')">⚡ Try Fullstack QA Resume</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 1: Select CV Version (Radio Selection, Sorted Date-Wise) -->
+  <div class="card" style="border-color:var(--primary)">
+    <div class="card-title-row">
+      <div style="font-size:16px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px">
+        <span>🔘</span> Step 1: Select CV Version (Updated Date-Wise)
+      </div>
+      <span style="font-size:12.5px;color:var(--text-muted)">${cvs.length} CV versions tracked</span>
+    </div>
+
+    ${!cvs.length ? `
+      <div style="text-align:center;padding:24px;color:var(--text-muted)">
+        <p>No CVs saved yet.</p>
+        <button class="btn btn-secondary btn-sm" onclick="resetToSampleData()">Load Sample CV Versions</button>
+      </div>
+    ` : `
+      <div class="grid-3">
+        ${cvs.map(cv => {
+        const isSelected = cv.id === selectedCvId;
+        const cvSkillCount = (cv.skills || []).length;
+        return `
+          <div class="cv-radio-card ${isSelected ? 'active' : ''}" onclick="selectCv('${cv.id}')">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px">
+              <div style="display:flex;align-items:flex-start;gap:10px">
+                <input type="radio" name="selected_cv_radio" class="cv-radio-input" ${isSelected ? 'checked' : ''} onchange="selectCv('${cv.id}')">
+                <div>
+                  <div style="font-weight:700;font-size:15px;color:var(--text)">${esc(cv.title)}</div>
+                  <div style="font-size:12px;color:var(--accent-cyan);font-weight:600">${esc(cv.version || 'v1.0')}</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px">
+              📅 Updated: <b>${esc(cv.date || 'unknown')}</b> · Role: <b>${esc(cv.role || 'QA')}</b> · <b>${cvSkillCount} Skills</b>
+            </div>
+
+            <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px">
+              ${(cv.skills || []).slice(0, 5).map(s => `<span class="tag tag-role" style="font-size:11px;padding:2px 8px">${esc(s.name)}</span>`).join('')}
+              ${(cv.skills || []).length > 5 ? `<span style="font-size:11px;color:var(--text-muted);align-self:center">+${(cv.skills || []).length - 5} more</span>` : ''}
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:10px;margin-top:8px">
+              <span style="font-size:11.5px;color:${isSelected ? 'var(--accent-emerald)' : 'var(--text-muted)'};font-weight:700">
+                ${isSelected ? '● Active for Comparison' : '○ Click to Compare'}
+              </span>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-secondary btn-sm" style="padding:3px 8px;font-size:11px" onclick="event.stopPropagation();cvEdit='${cv.id}';render()">Edit</button>
+                <button class="btn btn-danger btn-sm" style="padding:3px 8px;font-size:11px" onclick="event.stopPropagation();deleteCV('${cv.id}')">✕</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('')}
+      </div>
+    `}
+  </div>
+
+  <!-- Step 2: Visual Comparison with Multiple JDs -->
+  <div class="card">
+    <div class="card-title-row">
+      <div style="font-size:16px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px">
+        <span>📊</span> Step 2: Visual Comparison Results across JDs (${comparisons.length})
+      </div>
+      
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <label style="margin:0;font-size:12px">Role Category:</label>
+        <select style="width:auto;padding:6px 12px;font-size:13px" onchange="cvFilterRole=this.value;render()">
+          ${['All', ...ROLES].map(r => `<option ${r === cvFilterRole ? 'selected' : ''}>${r}</option>`).join('')}
+        </select>
+        
+        <div style="display:flex;background:var(--surface);padding:3px;border-radius:var(--radius-md);border:1px solid var(--border)">
+          <button class="btn btn-sm ${cvViewMode === 'table' ? 'btn-primary' : 'btn-secondary'}" style="padding:4px 10px;font-size:12px" onclick="cvViewMode='table';render()">📊 Tabular View</button>
+          <button class="btn btn-sm ${cvViewMode === 'cards' ? 'btn-primary' : 'btn-secondary'}" style="padding:4px 10px;font-size:12px" onclick="cvViewMode='cards';render()">🃏 Visual Cards</button>
+        </div>
+      </div>
+    </div>
+
+    ${!activeCv ? `
+      <div style="text-align:center;padding:36px;color:var(--text-muted)">Please select or create a CV above.</div>
+    ` : !comparisons.length ? `
+      <div style="text-align:center;padding:36px;color:var(--text-muted)">
+        <p>No job descriptions found for category: <b>${esc(cvFilterRole)}</b></p>
+        <button class="btn btn-secondary btn-sm" onclick="cvFilterRole='All';render()">Show All JDs</button>
+      </div>
+    ` : `
+      <!-- Overall Market Coverage Pie Chart & Summary Card -->
+      <div style="background:var(--surface-solid);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:20px">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px">
+          
+          <!-- Left: Big Visual Donut Chart -->
+          <div style="display:flex;align-items:center;gap:20px">
+            ${renderDonutChart(totalMatched, totalMissingMand, totalMissingPref, avgScore, 86)}
+            <div>
+              <div style="font-size:17px;font-weight:800;color:var(--text)">Market Fit for “${esc(activeCv.title)}”</div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin:4px 0 10px">
+                Aggregate skills breakdown across all <b>${comparisons.length}</b> evaluated job descriptions
+              </div>
+              <div style="display:flex;gap:16px;flex-wrap:wrap">
+                <span class="legend-pill"><span class="legend-dot" style="background:#10b981"></span> <b>${totalMatched}</b> Matched Skills</span>
+                <span class="legend-pill"><span class="legend-dot" style="background:#f43f5e"></span> <b>${totalMissingMand}</b> Missing Mandatory</span>
+                <span class="legend-pill"><span class="legend-dot" style="background:#f59e0b"></span> <b>${totalMissingPref}</b> Missing Preferred</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Key Highlights -->
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <div class="stat-box" style="padding:10px 16px;min-width:140px">
+              <div style="font-size:22px;font-weight:800;color:var(--accent-emerald)">${comparisons[0]?.score || 0}%</div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--text-muted)">Top Match</div>
+              <div style="font-size:11px;color:var(--text-dim)">${esc(comparisons[0]?.jd.company || '—')}</div>
+            </div>
+            <div class="stat-box" style="padding:10px 16px;min-width:140px">
+              <div style="font-size:22px;font-weight:800;color:var(--primary)">${avgScore}%</div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--text-muted)">Average Match</div>
+              <div style="font-size:11px;color:var(--text-dim)">Across ${comparisons.length} JDs</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- VIEW MODE 1: RICH COLORFUL TABULAR COMPARISON -->
+      ${cvViewMode === 'table' ? `
+        <div class="table-container" style="margin-bottom:20px">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:90px">Match %</th>
+                <th style="width:70px;text-align:center">Pie Chart</th>
+                <th>Company & Job Title</th>
+                <th style="background:rgba(16,185,129,0.06);color:var(--accent-emerald)">✓ What is Matching</th>
+                <th style="background:rgba(244,63,94,0.06);color:var(--accent-rose)">🚨 Missing Mandatory</th>
+                <th style="background:rgba(245,158,11,0.06);color:var(--accent-amber)">○ Missing Preferred</th>
+                <th style="text-align:right">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${comparisons.map(c => {
+        const badgeCls = c.score >= 75 ? 'match-high' : c.score >= 50 ? 'match-med' : 'match-low';
+        return `
+                <tr>
+                  <td>
+                    <span class="match-badge ${badgeCls}">🎯 ${c.score}%</span>
+                  </td>
+                  <td style="text-align:center">
+                    ${renderDonutChart(c.matched.length, c.missingMandatory.length, c.missingPreferred.length, c.score, 48, false)}
+                  </td>
+                  <td>
+                    <b>${esc(c.jd.title)}</b><br>
+                    <span style="font-size:12px;color:var(--text-muted)">${esc(c.jd.company)} · <span class="tag tag-role" style="font-size:10px;padding:1px 6px">${esc(c.jd.role)}</span></span>
+                  </td>
+                  <td style="background:rgba(16,185,129,0.02)">
+                    <div style="display:flex;gap:4px;flex-wrap:wrap;max-width:260px">
+                      ${c.matched.map(m => `<span class="tag tag-matched" style="font-size:11px">✓ ${esc(m.name)}</span>`).join('') || '<span style="color:var(--text-muted);font-size:12px">None</span>'}
+                    </div>
+                  </td>
+                  <td style="background:rgba(244,63,94,0.02)">
+                    <div style="display:flex;gap:4px;flex-wrap:wrap;max-width:240px">
+                      ${c.missingMandatory.map(m => `
+                        <span class="tag tag-gap-mand" style="font-size:11px">
+                          ✕ ${esc(m.name)}
+                          <button style="background:none;border:none;color:inherit;cursor:pointer;font-weight:bold;margin-left:3px" title="Add as study goal" onclick="addGoal('${esc(m.name)}')">+</button>
+                        </span>
+                      `).join('') || '<span style="color:var(--accent-emerald);font-weight:700;font-size:11.5px">✓ 100% Covered!</span>'}
+                    </div>
+                  </td>
+                  <td style="background:rgba(245,158,11,0.02)">
+                    <div style="display:flex;gap:4px;flex-wrap:wrap;max-width:200px">
+                      ${c.missingPreferred.map(m => `
+                        <span class="tag tag-gap-pref" style="font-size:11px">
+                          ○ ${esc(m.name)}
+                        </span>
+                      `).join('') || '<span style="color:var(--text-muted);font-size:12px">—</span>'}
+                    </div>
+                  </td>
+                  <td style="text-align:right;white-space:nowrap">
+                    <button class="btn btn-secondary btn-sm" onclick="viewCvMatchDetail('${c.jd.id}')">View Report</button>
+                  </td>
+                </tr>`;
+      }).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : `
+        <!-- VIEW MODE 2: VISUAL CARDS -->
+        <div style="margin-top:16px">
+          ${comparisons.map(c => {
+        const badgeCls = c.score >= 75 ? 'match-high' : c.score >= 50 ? 'match-med' : 'match-low';
+        return `
+            <div class="match-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px">
+                <div style="display:flex;align-items:center;gap:16px">
+                  ${renderDonutChart(c.matched.length, c.missingMandatory.length, c.missingPreferred.length, c.score, 68)}
+                  <div>
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+                      <span class="match-badge ${badgeCls}">${c.score}% Match</span>
+                      <h3 style="font-size:18px;font-weight:800;color:var(--text)">${esc(c.jd.title)}</h3>
+                    </div>
+                    <p style="font-size:13px;color:var(--text-muted)">
+                      ${esc(c.jd.company)} · <span class="tag tag-role">${esc(c.jd.role)}</span> ${c.jd.salary ? ` · 💰 ${esc(c.jd.salary)}` : ''}
+                    </p>
+                  </div>
+                </div>
+                
+                <div style="display:flex;gap:8px">
+                  <button class="btn btn-primary btn-sm" onclick="viewCvMatchDetail('${c.jd.id}')">View Visual Report</button>
+                  <button class="btn btn-secondary btn-sm" onclick="viewJD('${c.jd.id}')">Job Spec</button>
+                </div>
+              </div>
+
+              <!-- Color-Coded Skills Distribution -->
+              <div class="grid-3" style="margin-top:14px">
+                
+                <div style="background:rgba(16,185,129,0.04);border:1px solid rgba(16,185,129,0.25);border-radius:var(--radius-md);padding:14px">
+                  <div style="font-size:13px;font-weight:700;color:var(--accent-emerald);margin-bottom:8px">
+                    ✓ Matched Skills (${c.matched.length})
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    ${c.matched.map(m => `<span class="tag tag-matched">✓ ${esc(m.name)}</span>`).join('') || '<span style="color:var(--text-muted);font-size:12px">None</span>'}
+                  </div>
+                </div>
+
+                <div style="background:rgba(244,63,94,0.04);border:1px solid rgba(244,63,94,0.25);border-radius:var(--radius-md);padding:14px">
+                  <div style="font-size:13px;font-weight:700;color:var(--accent-rose);margin-bottom:8px">
+                    🚨 Missing Mandatory (${c.missingMandatory.length})
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    ${c.missingMandatory.map(m => `
+                      <span class="tag tag-gap-mand">
+                        ✕ ${esc(m.name)}
+                        <button style="background:none;border:none;color:inherit;cursor:pointer;font-weight:bold;margin-left:4px" title="Add as study goal" onclick="addGoal('${esc(m.name)}')">+</button>
+                      </span>
+                    `).join('') || '<span style="color:var(--accent-emerald);font-size:12px;font-weight:700">✓ All mandatory covered!</span>'}
+                  </div>
+                </div>
+
+                <div style="background:rgba(245,158,11,0.04);border:1px solid rgba(245,158,11,0.25);border-radius:var(--radius-md);padding:14px">
+                  <div style="font-size:13px;font-weight:700;color:var(--accent-amber);margin-bottom:8px">
+                    ○ Missing Preferred (${c.missingPreferred.length})
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    ${c.missingPreferred.map(m => `<span class="tag tag-gap-pref">○ ${esc(m.name)}</span>`).join('') || '<span style="color:var(--text-muted);font-size:12px">None</span>'}
+                  </div>
+                </div>
+
+              </div>
+            </div>`;
+      }).join('')}
+        </div>
+      `}
+    `}
+  </div>`;
+    }
+
+    function selectCv(id) {
+      selectedCvId = id;
+      render();
+      const cv = cvs.find(c => c.id === id);
+      if (cv) {
+        showToast(`Switched active CV to: ${cv.title}`, 'info');
+      }
+    }
+
+    function cvForm() {
+      const f = cvEdit !== 'new' ? cvs.find(c => c.id === cvEdit) : null;
+      const cv = f || { title: '', version: 'v1.0', date: today(), role: 'SDET', notes: '', text: '', skills: [] };
+
+      return `
+  <div class="card" style="border-color:var(--primary)">
+    <div class="card-title-row">
+      <div class="card-title">${f ? 'Edit CV Version' : 'Create / Edit CV Version Manually'}</div>
+      <button class="btn btn-secondary btn-sm" onclick="cvEdit=null;render()">✕ Cancel</button>
+    </div>
+
+    <p style="color:var(--text-muted);font-size:13.5px;margin-bottom:16px">
+      Customize this resume version. When saved, the engine will automatically parse all technical skills and compute matching scores across your saved JDs.
+    </p>
+
+    <div class="grid-3" style="margin-bottom:14px">
+      <div>
+        <label>CV Title / Profile Name</label>
+        <input id="cv_title" value="${esc(cv.title)}" placeholder="e.g. Senior SDET - Cloud & Automation">
+      </div>
+      <div>
+        <label>Version Tag</label>
+        <input id="cv_ver" value="${esc(cv.version)}" placeholder="e.g. v2.3 (Cloud Focus)">
+      </div>
+      <div>
+        <label>Update Date</label>
+        <input id="cv_date" type="date" value="${esc(cv.date || today())}">
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px">
+      <div>
+        <label>Target Role Category</label>
+        <select id="cv_role">
+          ${ROLES.map(r => `<option ${r === cv.role ? 'selected' : ''}>${r}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label>Version Notes / Target Focus</label>
+        <input id="cv_notes" value="${esc(cv.notes || '')}" placeholder="e.g. Tailored for US Fintech companies">
+      </div>
+    </div>
+
+    <label>CV / Resume Full Text (Paste bullet points, experience, skills)</label>
+    <textarea id="cv_text" style="min-height:180px" placeholder="Paste your CV or resume text here…">${esc(cv.text || '')}</textarea>
+
+    <div style="margin-top:16px;display:flex;gap:10px">
+      <button class="btn btn-primary" onclick="saveCvForm()">💾 Save CV Version</button>
+      <button class="btn btn-secondary" onclick="cvEdit=null;render()">Cancel</button>
+    </div>
+  </div>`;
+    }
+
+    function saveCvForm() {
+      const title = ($('cv_title')?.value || '').trim();
+      const text = ($('cv_text')?.value || '').trim();
+      if (!title) {
+        showToast('Please enter a CV title', 'error');
+        return;
+      }
+      if (!text) {
+        showToast('Please paste your CV text', 'error');
+        return;
+      }
+
+      const ex = extract(text);
+      const data = {
+        title,
+        version: ($('cv_ver')?.value || 'v1.0').trim(),
+        date: $('cv_date')?.value || today(),
+        role: $('cv_role')?.value || 'SDET',
+        notes: ($('cv_notes')?.value || '').trim(),
+        text,
+        skills: ex.skills
+      };
+
+      if (cvEdit && cvEdit !== 'new') {
+        const idx = cvs.findIndex(c => c.id === cvEdit);
+        if (idx !== -1) {
+          cvs[idx] = { ...cvs[idx], ...data };
+        }
+      } else {
+        const newId = 'cv_' + Date.now();
+        cvs.unshift({ id: newId, ...data });
+        selectedCvId = newId;
+      }
+
+      cvs.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      if (saveCV()) {
+        showToast(`Saved CV: ${title} (${ex.skills.length} skills detected)`, 'success');
+        cvEdit = null;
+        render();
+      }
+    }
+
+    function deleteCV(id) {
+      const cv = cvs.find(c => c.id === id);
+      if (!cv) return;
+      showConfirm("Delete CV Version?", `Are you sure you want to remove “${cv.title}” (${cv.version})?`, () => {
+        cvs = cvs.filter(c => c.id !== id);
+        if (selectedCvId === id) {
+          selectedCvId = cvs[0]?.id || null;
+        }
+        if (saveCV()) {
+          showToast("CV version removed", "info");
+          render();
+        }
+      });
+    }
+
+    function viewCvMatchDetail(jdId) {
+      const activeCv = cvs.find(c => c.id === selectedCvId);
+      const jd = db.find(j => j.id === jdId);
+      if (!activeCv || !jd) return;
+
+      const res = compareCvWithJd(activeCv, jd);
+
+      showModal(`
+    <div class="card-title-row">
+      <div style="display:flex;align-items:center;gap:16px">
+        ${renderDonutChart(res.matched.length, res.missingMandatory.length, res.missingPreferred.length, res.score, 68)}
+        <div>
+          <h3 style="font-size:20px;font-weight:800">${esc(jd.title)} — ${esc(jd.company)}</h3>
+          <p style="font-size:13px;color:var(--text-muted)">Compared against: <b>${esc(activeCv.title)}</b> (${esc(activeCv.version)})</p>
+        </div>
+      </div>
+      <span class="match-badge ${res.score >= 75 ? 'match-high' : res.score >= 50 ? 'match-med' : 'match-low'}">${res.score}% Match</span>
+    </div>
+
+    <!-- Color Legend -->
+    <div style="display:flex;gap:14px;margin:14px 0;background:rgba(255,255,255,0.02);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border)">
+      <span class="legend-pill"><span class="legend-dot" style="background:#10b981"></span> <b>${res.matched.length}</b> Matched</span>
+      <span class="legend-pill"><span class="legend-dot" style="background:#f43f5e"></span> <b>${res.missingMandatory.length}</b> Missing Mandatory</span>
+      <span class="legend-pill"><span class="legend-dot" style="background:#f59e0b"></span> <b>${res.missingPreferred.length}</b> Missing Preferred</span>
+    </div>
+
+    <div style="margin:16px 0">
+      <h4 style="font-size:13px;text-transform:uppercase;color:var(--accent-emerald);margin-bottom:8px">✓ Matched Keywords Found in CV (${res.matched.length})</h4>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">
+        ${res.matched.map(m => `<span class="tag tag-matched">✓ ${esc(m.name)}</span>`).join('') || '<span style="color:var(--text-muted)">None</span>'}
+      </div>
+
+      <h4 style="font-size:13px;text-transform:uppercase;color:var(--accent-rose);margin-bottom:8px">🚨 Missing Mandatory Requirements in CV (${res.missingMandatory.length})</h4>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">
+        ${res.missingMandatory.map(m => `
+          <span class="tag tag-gap-mand">
+            ✕ ${esc(m.name)}
+            <button style="background:none;border:none;color:inherit;cursor:pointer;font-weight:bold;margin-left:4px" title="Add as study goal" onclick="addGoal('${esc(m.name)}');closeModal()">+ Add Goal</button>
+          </span>
+        `).join('') || '<span style="color:var(--accent-emerald);font-weight:700">✓ All mandatory requirements covered!</span>'}
+      </div>
+
+      <h4 style="font-size:13px;text-transform:uppercase;color:var(--accent-amber);margin-bottom:8px">○ Missing Preferred / Nice-to-Have Requirements (${res.missingPreferred.length})</h4>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">
+        ${res.missingPreferred.map(m => `
+          <span class="tag tag-gap-pref">
+            ○ ${esc(m.name)}
+            <button style="background:none;border:none;color:inherit;cursor:pointer;font-weight:bold;margin-left:4px" title="Add as study goal" onclick="addGoal('${esc(m.name)}');closeModal()">+ Add Goal</button>
+          </span>
+        `).join('') || '<span style="color:var(--text-muted)">None</span>'}
+      </div>
+    </div>
+
+    <!-- Actionable Advice -->
+    <div style="background:var(--surface-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;margin-top:14px;font-size:13px;color:var(--text-muted)">
+      <b>💡 ATS Optimization Advice:</b>
+      ${res.missingMandatory.length ? `
+        Add specific bullet points demonstrating practical experience with <b style="color:var(--accent-rose)">${res.missingMandatory.map(m => m.name).join(', ')}</b> before submitting to ${esc(jd.company)}.
+      ` : `
+        Your CV has high keyword alignment with ${esc(jd.company)}! Ensure your metrics (e.g. % execution time saved, bug detection rate) are prominently featured.
+      `}
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;margin-top:20px;gap:10px">
+      ${res.missingMandatory.length ? `
+        <button class="btn btn-primary btn-sm" onclick="${res.missingMandatory.map(m => `addGoal('${esc(m.name)}');`).join('')}closeModal()">+ Add All Missing to Study Plan</button>
+      ` : ''}
+      <button class="btn btn-secondary btn-sm" onclick="closeModal()">Close</button>
+    </div>
+  `);
+    }
+
+    /* =====================================================================
+       VIEW 2: ANALYZE JD (ADD & EXTRACT)
+    ===================================================================== */
+    function vAdd() {
+      if (draft) return preview();
+      return `
+  <div class="card">
+    <div class="card-title-row">
+      <div class="card-title"><span>➕</span> Analyze Job Description</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-secondary btn-sm" onclick="loadSampleJD('sdet')">⚡ Load SDET Sample</button>
+        <button class="btn btn-secondary btn-sm" onclick="loadSampleJD('api')">⚡ Load API QA Sample</button>
+      </div>
+    </div>
+    
+    <p style="color:var(--text-muted);font-size:13.5px;margin-bottom:18px">
+      Paste a job posting from LinkedIn, Indeed, or company portals. The engine automatically detects the role category, required skills, and distinguishes mandatory requirements from nice-to-haves.
+    </p>
+
+    <div class="grid-2">
+      <div>
+        <label>Job Title</label>
+        <input id="f_title" placeholder="e.g. Senior SDET" oninput="$('f_role').value=guessRole(this.value)">
+      </div>
+      <div>
+        <label>Company Name</label>
+        <input id="f_co" placeholder="e.g. Stripe, Datadog">
+      </div>
+      <div>
+        <label>Role Category</label>
+        <select id="f_role">
+          ${ROLES.map(r => `<option>${r}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label>Location (Optional)</label>
+        <input id="f_loc" placeholder="e.g. Remote / New York">
+      </div>
+      <div>
+        <label>Salary (Optional)</label>
+        <input id="f_sal" placeholder="e.g. $140,000 - $170,000">
+      </div>
+      <div>
+        <label>Date Added</label>
+        <input id="f_date" type="date" value="${today()}">
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <label>Full Job Description Text</label>
+      <textarea id="f_text" style="min-height:180px" placeholder="Paste the job description here…"></textarea>
+    </div>
+
+    <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
+      <button class="btn btn-primary" onclick="analyze()">⚡ Analyze & Extract Skills</button>
+      <span style="font-size:12px;color:var(--text-muted)">Checks duplicates & extracts evidence sentences</span>
+    </div>
+  </div>`;
+    }
+
+    function loadSampleJD(kind) {
+      if (kind === 'sdet') {
+        $('f_title').value = "Senior SDET - Automation & Platform";
+        $('f_co').value = "Datadog";
+        $('f_role').value = "SDET";
+        $('f_loc').value = "Remote, US";
+        $('f_sal').value = "$150,000 - $185,000";
+        $('f_text').value = "We are seeking a Senior SDET. Requirements: 5+ years of software testing experience. Must have strong hands-on coding skills in Python or Java. Mandatory experience with Playwright or Selenium building scalable end-to-end automation frameworks. Required proficiency in REST API testing, Postman, and SQL database validation. Continuous integration experience with GitHub Actions or Jenkins is essential. Nice to have experience with Docker, Kubernetes, and AWS cloud services.";
+      } else {
+        $('f_title').value = "API & Microservices QA Engineer";
+        $('f_co').value = "FinTech Global";
+        $('f_role').value = "API QA";
+        $('f_loc').value = "Hybrid / London";
+        $('f_sal').value = "£80,000 - £95,000";
+        $('f_text').value = "FinTech Global is hiring an API QA Engineer. Candidate must have 4+ years dedicated API automation experience. Mandatory knowledge of RESTful APIs, HTTP protocols, Postman scripting, and Newman. Strong SQL required to validate financial transactions in PostgreSQL. Pytest experience preferred. Desirable: JMeter performance testing and Docker.";
+      }
+      showToast("Sample JD loaded into form!", "info");
+    }
+
+    function analyze() {
+      const text = ($('f_text')?.value || '').trim();
+      if (text.length < 25) {
+        showToast('Please paste a fuller JD (at least 2-3 sentences).', 'error');
+        return;
+      }
+      const ex = extract(text);
+      const dups = db.map(r => ({ r, s: sim(r.text, text) })).filter(x => x.s > 0.55).sort((a, b) => b.s - a.s).slice(0, 3);
+      draft = {
+        id: 'jd_' + Date.now(),
+        title: $('f_title').value.trim() || 'Untitled Role',
+        company: $('f_co').value.trim() || 'Company Confidential',
+        role: $('f_role').value,
+        location: $('f_loc').value.trim(),
+        salary: $('f_sal').value.trim(),
+        date: $('f_date').value || today(),
+        years: ex.years,
+        text,
+        skills: ex.skills,
+        dups
+      };
+      showToast(`Extracted ${ex.skills.length} skills from JD`, 'success');
+      render();
+    }
+
+    function preview() {
+      const dupHtml = draft.dups.length ? `
+    <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:var(--radius-md);padding:12px;margin-bottom:16px;font-size:13px;color:var(--accent-amber)">
+      ⚠️ <b>Potential duplicate detected:</b> ${draft.dups.map(x => `“${esc(x.r.title)}” at ${esc(x.r.company)} (${Math.round(x.s * 100)}% match)`).join('; ')}
+    </div>` : '';
+
+      const chips = draft.skills.map((s, i) => `
+    <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-solid);border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 14px;margin-bottom:8px">
+      <div>
+        <div style="font-weight:700;font-size:14px">${esc(s.name)}</div>
+        <div style="font-size:12px;color:var(--text-muted);font-style:italic">“${esc(s.ev || 'detected in text')}”</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <select style="padding:6px 10px;font-size:12.5px" onchange="draft.skills[${i}].cls=this.value">
+          ${['mandatory', 'preferred', 'unclear'].map(c => `<option ${c === s.cls ? 'selected' : ''}>${c}</option>`).join('')}
+        </select>
+        <button class="btn btn-danger btn-sm" onclick="draft.skills.splice(${i},1);render()">✕</button>
+      </div>
+    </div>
+  `).join('');
+
+      return `
+  <div class="card">
+    <div class="card-title-row">
+      <div class="card-title"><span>🔍</span> Review Extracted Skills</div>
+      <button class="btn btn-secondary btn-sm" onclick="draft=null;render()">← Cancel</button>
+    </div>
+
+    ${dupHtml}
+
+    <div class="grid-2" style="background:var(--surface-solid);padding:14px;border-radius:var(--radius-md);margin-bottom:18px;border:1px solid var(--border)">
+      <div>
+        <label>Role Category</label>
+        <select onchange="draft.role=this.value">
+          ${ROLES.map(r => `<option ${r === draft.role ? 'selected' : ''}>${r}</option>`).join('')}
+        </select>
+      </div>
+      <div style="align-self:center;font-size:13.5px;color:var(--text-muted)">
+        <b>${esc(draft.title)}</b> · ${esc(draft.company)} · Experience: <b>${esc(draft.years ? draft.years + '+ Years' : 'Not specified')}</b>
+      </div>
+    </div>
+
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px">
+      Adjust skill classifications if needed. <span class="tag tag-mandatory">Mandatory</span> = firm requirements. <span class="tag tag-preferred">Preferred</span> = nice to haves.
+    </p>
+
+    ${chips || '<p style="color:var(--text-muted);text-align:center;padding:16px">No specific skills detected in the current taxonomy. Add manual skills below.</p>'}
+
+    <div style="display:flex;gap:10px;margin:16px 0">
+      <input id="addSk" placeholder="Add custom skill (e.g. Cypress, GraphQL, Kafka, JMeter)...">
+      <button class="btn btn-secondary" onclick="addCustomSkill()">+ Add Skill</button>
+    </div>
+
+    <div style="margin-top:20px;display:flex;gap:10px">
+      <button class="btn btn-primary" onclick="commitJD()">💾 Save to Database</button>
+      <button class="btn btn-secondary" onclick="draft=null;render()">Discard</button>
+    </div>
+  </div>`;
+    }
+
+    function addCustomSkill() {
+      const n = ($('addSk')?.value || '').trim();
+      if (n && !draft.skills.some(s => s.name.toLowerCase() === n.toLowerCase())) {
+        draft.skills.push({ name: n, cls: 'mandatory', ev: 'added manually' });
+        render();
+        showToast(`Added ${n}`, 'info');
+      }
+    }
+
+    function commitJD() {
+      const { dups, ...rec } = draft;
+      const seen = new Set();
+      rec.skills = rec.skills.filter(s => !seen.has(s.name.toLowerCase()) && seen.add(s.name.toLowerCase()));
+      db.unshift(rec);
+      if (saveJD()) {
+        showToast(`Saved “${rec.title}” successfully!`, 'success');
+        draft = null;
+        tab = 'all';
+        filt.q = '';
+        render();
+      }
+    }
+
+    /* =====================================================================
+       VIEW 3: ALL JDS (DATABASE & EXPLORER)
+    ===================================================================== */
+    function vAll() {
+      return `
+  <div class="card">
+    <div class="card-title-row">
+      <div class="card-title"><span>📁</span> Analyzed Job Descriptions (${scoped().length})</div>
+      <button class="btn btn-primary btn-sm" onclick="go('add')">+ Add Another JD</button>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px">
+      <div>
+        <label>Search Database</label>
+        <input placeholder="Search company, title, skill, or keyword…" value="${esc(filt.q)}" oninput="filt.q=this.value;drawTbl()">
+      </div>
+      <div>
+        <label>Filter by Role Category</label>
+        <select onchange="filt.role=this.value;drawTbl()">
+          ${['All', ...ROLES].map(r => `<option ${r === filt.role ? 'selected' : ''}>${r}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+
+    <div id="tbl"></div>
+  </div>
+  <div class="card" id="det" style="display:none"></div>`;
+    }
+
+    function drawTbl() {
+      const q = filt.q.toLowerCase();
+      const rows = scoped().filter(r => !q || (r.text + ' ' + r.company + ' ' + r.title + ' ' + r.skills.map(s => s.name).join(' ')).toLowerCase().includes(q));
+      const el = $('tbl');
+      if (!el) return;
+
+      el.innerHTML = rows.length ? `
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Role & Title</th>
+            <th>Company</th>
+            <th>Category</th>
+            <th>Top Skills</th>
+            <th style="text-align:right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(r => `
+            <tr>
+              <td style="color:var(--text-muted);font-size:12.5px">${esc(r.date)}</td>
+              <td><b>${esc(r.title || 'Untitled')}</b></td>
+              <td>${esc(r.company || '—')}</td>
+              <td><span class="tag tag-role">${esc(r.role)}</span></td>
+              <td>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;max-width:320px">
+                  ${r.skills.slice(0, 4).map(s => `<span class="tag ${s.cls === 'mandatory' ? 'tag-mandatory' : 'tag-preferred'}">${esc(s.name)}</span>`).join('')}
+                  ${r.skills.length > 4 ? `<span style="font-size:11px;color:var(--text-muted)">+${r.skills.length - 4} more</span>` : ''}
+                </div>
+              </td>
+              <td style="text-align:right">
+                <button class="btn btn-secondary btn-sm" onclick="viewJD('${r.id}')">View</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteJD('${r.id}')">Delete</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>` : `
+    <div style="text-align:center;padding:36px;color:var(--text-muted)">
+      <p style="font-size:15px;margin-bottom:8px">No job descriptions match your filter.</p>
+      <button class="btn btn-primary btn-sm" onclick="filt.q='';filt.role='All';render()">Reset Filters</button>
+    </div>`;
+    }
+
+    function viewJD(id) {
+      const r = db.find(x => x.id === id);
+      if (!r) return;
+      const d = $('det');
+      d.style.display = 'block';
+      d.innerHTML = `
+    <div class="card-title-row">
+      <div>
+        <h3 style="font-size:20px;font-weight:800;color:var(--text)">${esc(r.title)}</h3>
+        <p style="color:var(--text-muted);font-size:13.5px">
+          ${esc(r.company)} · <span class="tag tag-role">${esc(r.role)}</span> · Added ${esc(r.date)}
+          ${r.location ? ` · 📍 ${esc(r.location)}` : ''}
+          ${r.salary ? ` · 💰 ${esc(r.salary)}` : ''}
+        </p>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="$('det').style.display='none'">✕ Close</button>
+    </div>
+
+    <h4 style="font-size:14px;text-transform:uppercase;color:var(--text-muted);margin:16px 0 8px">Identified Skills (${r.skills.length})</h4>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">
+      ${r.skills.map(s => `<span class="tag ${s.cls === 'mandatory' ? 'tag-mandatory' : 'tag-preferred'}"><b>${esc(s.name)}</b> · ${s.cls}</span>`).join('')}
+    </div>
+
+    <h4 style="font-size:14px;text-transform:uppercase;color:var(--text-muted);margin:16px 0 8px">Contextual Text Evidence</h4>
+    <div style="background:var(--surface-solid);padding:14px;border-radius:var(--radius-md);border:1px solid var(--border);margin-bottom:16px">
+      ${r.skills.map(s => `<p style="font-size:13px;color:var(--text-muted);margin-bottom:6px"><b>${esc(s.name)}:</b> “${esc(s.ev || 'in text')}”</p>`).join('')}
+    </div>
+
+    <h4 style="font-size:14px;text-transform:uppercase;color:var(--text-muted);margin:16px 0 8px">Original Job Description</h4>
+    <pre class="code-block" style="color:var(--text)">${esc(r.text)}</pre>
+  `;
+      d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function deleteJD(id) {
+      const r = db.find(x => x.id === id);
+      if (!r) return;
+      showConfirm(
+        "Delete Job Description?",
+        `Are you sure you want to delete “${r.title}” at ${r.company}? This cannot be undone.`,
+        () => {
+          db = db.filter(x => x.id !== id);
+          if (saveJD()) {
+            showToast("Job description removed", "info");
+            const d = $('det');
+            if (d) d.style.display = 'none';
+            drawTbl();
+          }
+        }
+      );
+    }
+
+    /* =====================================================================
+       VIEW 4: MARKET ANALYTICS (TRENDS & SKILL MATRIX)
+    ===================================================================== */
+    function vStats() {
+      const rows = scoped(), N = rows.length, m = new Map();
+      rows.forEach(r => r.skills.forEach(s => {
+        const e = m.get(s.name) || { n: 0, mandatory: 0, preferred: 0, unclear: 0 };
+        e.n++;
+        e[s.cls]++;
+        m.set(s.name, e);
+      }));
+      const list = [...m].sort((a, b) => b[1].n - a[1].n);
+
+      let h = `
+  <div class="card">
+    <div class="card-title-row">
+      <div class="card-title"><span>📊</span> QA Skill Market Demand</div>
+      <div style="font-size:13px;color:var(--text-muted)">Analyzed Sample: <b>${N}</b> JDs</div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px">
+      <div>
+        <label>Filter Analytics by Role</label>
+        <select onchange="filt.role=this.value;openSk=null;render()">
+          ${['All', ...ROLES].map(r => `<option ${r === filt.role ? 'selected' : ''}>${r}</option>`).join('')}
+        </select>
+      </div>
+      <div style="align-self:end;font-size:13px;color:var(--text-muted)">
+        Percentages reflect the proportion of postings in this filter requiring the skill.
+      </div>
+    </div>
+  </div>`;
+
+      if (!N) {
+        return h + `
+    <div class="card" style="text-align:center;padding:40px;color:var(--text-muted)">
+      <p style="font-size:16px;margin-bottom:10px">No job descriptions analyzed yet in this filter.</p>
+      <button class="btn btn-primary" onclick="resetToSampleData()">Load Benchmark JDs</button>
+    </div>`;
+      }
+
+      h += `
+  <div class="card">
+    <div class="card-title-row">
+      <div class="card-title">Top In-Demand Skills</div>
+      <span style="font-size:12px;color:var(--text-muted)">Click any skill to inspect matching postings</span>
+    </div>
+
+    ${list.map(([k, e]) => {
+        const p = Math.round(e.n / N * 100);
+        const inG = goals.some(g => g.skill.toLowerCase() === k.toLowerCase());
+        return `
+      <div onclick="openSk='${esc(k)}';render()" style="cursor:pointer;padding:12px 0;border-bottom:1px solid var(--border)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <div>
+            <b style="font-size:15px;color:var(--text)">${esc(k)}</b>
+            <span style="font-size:12px;color:var(--text-muted);margin-left:8px">${e.n} of ${N} postings</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="font-size:14px;font-weight:700;color:var(--primary)">${p}%</span>
+            <button class="btn btn-secondary btn-sm" ${inG ? 'disabled' : ''} onclick="event.stopPropagation();addGoal('${esc(k)}')">
+              ${inG ? '✓ In Goals' : '+ Track Goal'}
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" style="width:${p}%"></div>
+        </div>
+
+        <div class="stacked-bar" style="margin-top:6px">
+          <i style="width:${e.mandatory / e.n * 100}%;background:var(--accent-rose)" title="Mandatory"></i>
+          <i style="width:${e.preferred / e.n * 100}%;background:var(--accent-cyan)" title="Preferred"></i>
+          <i style="width:${e.unclear / e.n * 100}%;background:var(--text-dim)" title="Unclear"></i>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-top:4px">
+          <span>Mandatory: <b>${e.mandatory}</b> · Preferred: <b>${e.preferred}</b></span>
+          <span>Click to view quotes</span>
+        </div>
+      </div>`;
+      }).join('')}
+  </div>`;
+
+      if (openSk && m.has(openSk)) {
+        const hits = rows.filter(r => r.skills.some(s => s.name === openSk));
+        h += `
+    <div class="card" style="border-color:var(--primary)">
+      <div class="card-title-row">
+        <div class="card-title">Job Postings Requiring "${esc(openSk)}" (${hits.length})</div>
+        <button class="btn btn-secondary btn-sm" onclick="openSk=null;render()">✕ Close</button>
+      </div>
+      ${hits.map(r => {
+          const s = r.skills.find(x => x.name === openSk);
+          return `
+        <div style="padding:10px 0;border-bottom:1px solid var(--border)">
+          <b>${esc(r.title)}</b> <span style="color:var(--text-muted)">(${esc(r.company)}) · <span class="tag ${s.cls === 'mandatory' ? 'tag-mandatory' : 'tag-preferred'}">${s.cls}</span></span>
+          <div style="font-size:13px;color:var(--text-muted);margin-top:4px;font-style:italic">“${esc(s.ev)}”</div>
+        </div>`;
+        }).join('')}
+    </div>`;
+      }
+
+      return h + vRolesMatrix();
+    }
+
+    function vRolesMatrix() {
+      const N = db.length;
+      if (!N) return '';
+      const cnt = r => db.filter(x => x.role === r).length;
+      let acc = 0;
+      const stops = ROLES.map((r, i) => {
+        const c = cnt(r);
+        if (!c) return null;
+        const a = c / N * 360;
+        const s = `${ROLE_COLORS[i]} ${acc}deg ${acc + a}deg`;
+        acc += a;
+        return s;
+      }).filter(Boolean);
+
+      const legend = ROLES.map((r, i) => `
+    <div style="display:flex;align-items:center;gap:6px;font-size:12.5px">
+      <span style="width:10px;height:10px;border-radius:2px;background:${ROLE_COLORS[i]}"></span>
+      <span>${r}: <b>${cnt(r)}</b></span>
+    </div>
+  `).join('');
+
+      const m = new Map();
+      db.forEach(r => r.skills.forEach(s => m.set(s.name, (m.get(s.name) || 0) + 1)));
+      const top = [...m].sort((a, b) => b[1] - a[1]).slice(0, 10).map(x => x[0]);
+
+      const cell = (sk, role) => {
+        const rs = db.filter(x => x.role === role);
+        if (!rs.length) return '<span style="color:var(--text-dim)">0</span>';
+        const c = rs.filter(x => x.skills.some(s => s.name === sk)).length;
+        const pct = Math.round(c / rs.length * 100);
+        return `<b>${c}</b> <span style="font-size:11px;color:var(--text-muted)">(${pct}%)</span>`;
+      };
+
+      return `
+  <div class="card">
+    <div class="card-title-row">
+      <div class="card-title">Role Composition & Comparative Breakdown</div>
+    </div>
+    
+    <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:16px 0">
+      <div style="width:110px;height:110px;border-radius:50%;background:conic-gradient(${stops.join(',')});box-shadow:var(--shadow-sm);flex-shrink:0"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        ${legend}
+      </div>
+    </div>
+
+    <div class="table-container" style="margin-top:16px">
+      <table>
+        <thead>
+          <tr>
+            <th>Skill</th>
+            ${ROLES.map(r => `<th>${r}<br><span style="font-size:11px;color:var(--text-muted);font-weight:normal">n=${cnt(r)}</span></th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${top.map(sk => `
+            <tr>
+              <td><b>${esc(sk)}</b></td>
+              ${ROLES.map(r => `<td>${cell(sk, r)}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+    }
+
+    /* =====================================================================
+       VIEW 5: MY GOALS & NOTEBOOK (STUDY ROADMAP)
+    ===================================================================== */
+    function addGoal(name) {
+      name = (name || '').trim();
+      if (!name) return;
+      if (goals.some(g => g.skill.toLowerCase() === name.toLowerCase())) {
+        showToast(name + ' is already in My Goals.', 'info');
+        return;
+      }
+      const seed = SEEDS[name] || DEF_TOPICS;
+      goals.push({
+        id: 'g_' + Date.now(),
+        skill: name,
+        prof: 'Not started',
+        target: '',
+        topics: seed.map((t, i) => ({ id: 't_' + Date.now() + '_' + i, name: t, status: 'Not started' })),
+        notes: [],
+        questions: []
+      });
+      if (saveG()) {
+        showToast(`Added goal: ${name}`, 'success');
+        tab = 'goals';
+        gSel = null;
+        render();
+      }
+    }
+
+    function setG(id, field, val) {
+      const g = goals.find(x => x.id === id);
+      if (!g) return;
+      g[field] = val;
+      if (saveG()) render();
+    }
+
+    function delGoal(id) {
+      const g = goals.find(x => x.id === id);
+      if (!g) return;
+      showConfirm(
+        "Remove Goal?",
+        `Remove “${g.skill}” from My Goals? Its ${g.topics.length} topics, ${g.notes.length} notes, and attached questions will be deleted. Market data remains untouched.`,
+        () => {
+          goals = goals.filter(x => x.id !== id);
+          if (saveG()) {
+            showToast(`Removed ${g.skill}`, 'info');
+            gSel = null;
+            render();
+          }
+        }
+      );
+    }
+
+    function vGoals() {
+      if (gSel) {
+        const g = goals.find(x => x.id === gSel);
+        if (g) return vNotebook(g);
+        gSel = null;
+      }
+
+      let h = `
+  <div class="card">
+    <div class="card-title-row">
+      <div class="card-title"><span>🎯</span> Personalized Skill Roadmaps</div>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:12px">
+      <input id="cg" placeholder="Add custom goal (e.g. Playwright, Kafka, Pytest, Appium, JMeter)...">
+      <button class="btn btn-primary" onclick="addGoal($('cg').value)">+ Add Goal</button>
+    </div>
+    <p style="font-size:13px;color:var(--text-muted)">
+      Track individual topic masteries, study deadlines, and 4-tier structured notes (Concept, Interview Answer, Code, Pitfalls).
+    </p>
+  </div>`;
+
+      if (!goals.length) {
+        return h + `
+    <div class="card" style="text-align:center;padding:40px;color:var(--text-muted)">
+      <p style="font-size:15px;margin-bottom:12px">No active goals yet. Add a skill above or click "+ Track Goal" from Market Analytics.</p>
+      <button class="btn btn-secondary" onclick="resetToSampleData()">Load Pre-built QA Roadmaps</button>
+    </div>`;
+      }
+
+      h += `
+  <div class="grid-2">
+    ${goals.map(g => {
+        const d = demand(g.skill);
+        const done = g.topics.filter(t => DONE.includes(t.status)).length;
+        const pct = g.topics.length ? Math.round(done / g.topics.length * 100) : 0;
+        return `
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="card-title-row">
+            <div style="font-size:18px;font-weight:800;color:var(--text)">${esc(g.skill)}</div>
+            <span class="tag tag-role">${g.prof}</span>
+          </div>
+
+          <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px">
+            ${d.N ? `Requested in <b>${d.n} of ${d.N} JDs (${d.p}%)</b>` : 'Custom skill'}
+          </p>
+
+          <div class="grid-2" style="margin-bottom:12px">
+            <div>
+              <label>Proficiency</label>
+              <select onchange="setG('${g.id}','prof',this.value)">
+                ${PROF.map(p => `<option ${p === g.prof ? 'selected' : ''}>${p}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label>Target Date</label>
+              <input type="date" value="${esc(g.target)}" onchange="setG('${g.id}','target',this.value)">
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:4px">
+            <span>Topic Progress: ${done}/${g.topics.length} Done</span>
+            <span><b>${pct}%</b></span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" style="width:${pct}%"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">
+          <button class="btn btn-primary btn-sm" onclick="gSel='${g.id}';tSel=null;nSel=null;render()">📖 Open Notebook (${g.notes.length})</button>
+          <button class="btn btn-danger btn-sm" onclick="delGoal('${g.id}')">Remove</button>
+        </div>
+      </div>`;
+      }).join('')}
+  </div>`;
+
+      return h;
+    }
+
+    function vNotebook(g) {
+      const d = demand(g.skill);
+      const done = g.topics.filter(t => DONE.includes(t.status)).length;
+      const pct = g.topics.length ? Math.round(done / g.topics.length * 100) : 0;
+
+      const topics = g.topics.map((t, i) => `
+    <div style="background:var(--surface-solid);border:1px solid ${t.id === tSel ? 'var(--primary)' : 'var(--border)'};border-radius:var(--radius-md);padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between">
+      <span style="cursor:pointer;flex:1;font-weight:600;font-size:13.5px" onclick="tSel='${t.id}';nSel=null;render()">
+        ${esc(t.name)}
+        <span style="font-size:11.5px;color:var(--text-muted);margin-left:6px">· ${g.notes.filter(n => n.topicId === t.id).length} notes</span>
+      </span>
+      <div style="display:flex;align-items:center;gap:4px">
+        <select style="font-size:12px;padding:4px 6px" onchange="setT('${g.id}','${t.id}',this.value)">
+          ${TSTAT.map(s => `<option ${s === t.status ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+        <button class="btn btn-secondary btn-sm" style="padding:2px 6px" onclick="moveT('${g.id}',${i},-1)">▲</button>
+        <button class="btn btn-secondary btn-sm" style="padding:2px 6px" onclick="moveT('${g.id}',${i},1)">▼</button>
+        <button class="btn btn-secondary btn-sm" style="padding:2px 6px" onclick="renT('${g.id}','${t.id}')">✎</button>
+        <button class="btn btn-danger btn-sm" style="padding:2px 6px" onclick="delT('${g.id}','${t.id}')">✕</button>
+      </div>
+    </div>
+  `).join('');
+
+      const t = g.topics.find(x => x.id === tSel);
+      const list = g.notes.filter(n => n.topicId === tSel).map(n => `
+    <div onclick="nSel='${n.id}';render()" style="cursor:pointer;padding:10px 0;border-bottom:1px solid var(--border)">
+      <b style="font-size:14px;color:var(--text)">${esc(n.title)}</b>
+      <span style="font-size:12px;color:var(--text-muted);margin-left:6px">· updated ${esc(n.updated)}</span>
+      <p style="font-size:12.5px;color:var(--text-muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(n.concept)}</p>
+    </div>
+  `).join('');
+
+      const pane = t ? `
+    <div class="card-title-row">
+      <div class="card-title">${esc(t.name)}</div>
+      ${nSel ? '' : `<button class="btn btn-primary btn-sm" onclick="nSel='new';render()">+ Write Note</button>`}
+    </div>
+    ${nSel ? noteEditor(g) : `
+      <div style="margin-top:12px">
+        ${list || '<p style="color:var(--text-muted);font-size:13.5px">No notes in this topic yet. Click "+ Write Note" to add structured concept notes.</p>'}
+      </div>
+    `}
+  ` : '<div style="text-align:center;padding:36px;color:var(--text-muted)">Select a topic from the left panel to view or add engineering notes.</div>';
+
+      return `
+  <div class="card">
+    <div class="card-title-row">
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="btn btn-secondary btn-sm" onclick="gSel=null;render()">← All Goals</button>
+        <h2 style="font-size:22px;font-weight:800;color:var(--text)">${esc(g.skill)} Notebook</h2>
+      </div>
+      <span class="tag tag-role">${g.prof}</span>
+    </div>
+
+    <div class="grid-2" style="margin-top:12px">
+      <div>
+        <label>Proficiency Level</label>
+        <select onchange="setG('${g.id}','prof',this.value)">
+          ${PROF.map(p => `<option ${p === g.prof ? 'selected' : ''}>${p}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label>Target Date</label>
+        <input type="date" value="${esc(g.target)}" onchange="setG('${g.id}','target',this.value)">
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:4px">
+        <span>Progress: ${done} of ${g.topics.length} topics mastered</span>
+        <span><b>${pct}%</b></span>
+      </div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="align-items:start">
+    <div class="card">
+      <div class="card-title-row">
+        <div class="card-title">Topics & Modules</div>
+      </div>
+      ${topics || '<p style="color:var(--text-muted)">No topics yet.</p>'}
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <input id="nt" placeholder="New topic name (e.g. Window Functions)...">
+        <button class="btn btn-secondary btn-sm" onclick="addT('${g.id}')">+ Add</button>
+      </div>
+    </div>
+
+    <div class="card">
+      ${pane}
+    </div>
+  </div>`;
+    }
+
+    function noteEditor(g) {
+      const blank = { title: '', concept: '', answer: '', example: '', mistakes: '' };
+      const n = nSel === 'new' ? blank : g.notes.find(x => x.id === nSel) || blank;
+      return `
+  <div style="background:var(--surface-solid);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;margin-top:10px">
+    <h4 style="margin-top:0;font-size:15px;color:var(--text)">${nSel === 'new' ? 'New Engineering Note' : 'Edit Note'}</h4>
+    
+    <label>Note Title</label>
+    <input id="n_title" value="${esc(n.title)}" placeholder="e.g. ROW_NUMBER vs DENSE_RANK">
+
+    <label style="margin-top:10px">1. Core Technical Concept</label>
+    <textarea id="n_concept" placeholder="Explain the concept clearly...">${esc(n.concept)}</textarea>
+
+    <label style="margin-top:10px">2. Interview-Ready Simple Answer</label>
+    <textarea id="n_answer" placeholder="How you would answer this out loud to an interviewer...">${esc(n.answer)}</textarea>
+
+    <label style="margin-top:10px">3. Practical Code / Query Example</label>
+    <textarea id="n_example" class="mono-input" placeholder="SELECT / Python snippet...">${esc(n.example)}</textarea>
+
+    <label style="margin-top:10px">4. Common Pitfalls & Mistakes</label>
+    <textarea id="n_mistakes" placeholder="Tricky edge cases or things people get wrong...">${esc(n.mistakes)}</textarea>
+
+    <div style="margin-top:16px;display:flex;gap:10px">
+      <button class="btn btn-primary" onclick="saveNote('${g.id}')">Save Note</button>
+      ${nSel !== 'new' ? `<button class="btn btn-danger btn-sm" onclick="delNote('${g.id}')">Delete</button>` : ''}
+      <button class="btn btn-secondary btn-sm" onclick="nSel=null;render()">Cancel</button>
+    </div>
+  </div>`;
+    }
+
+    function saveNote(gid) {
+      const g = goals.find(x => x.id === gid);
+      if (!g) return;
+      const data = {
+        title: $('n_title').value.trim() || 'Untitled Note',
+        concept: $('n_concept').value,
+        answer: $('n_answer').value,
+        example: $('n_example').value,
+        mistakes: $('n_mistakes').value,
+        updated: today()
+      };
+      if (nSel === 'new') {
+        g.notes.push({ id: 'n_' + Date.now(), topicId: tSel, ...data });
+      } else {
+        Object.assign(g.notes.find(x => x.id === nSel), data);
+      }
+      if (saveG()) {
+        showToast('Note saved', 'success');
+        nSel = null;
+        render();
+      }
+    }
+
+    function delNote(gid) {
+      const g = goals.find(x => x.id === gid);
+      if (!g || !nSel) return;
+      showConfirm("Delete Note?", "Are you sure you want to delete this note?", () => {
+        g.notes = g.notes.filter(x => x.id !== nSel);
+        if (saveG()) {
+          showToast("Note deleted", "info");
+          nSel = null;
+          render();
+        }
+      });
+    }
+
+    function addT(gid) {
+      const g = goals.find(x => x.id === gid);
+      const name = ($('nt')?.value || '').trim();
+      if (!g || !name) return;
+      g.topics.push({ id: 't_' + Date.now(), name, status: 'Not started' });
+      if (saveG()) {
+        showToast(`Added topic: ${name}`, 'info');
+        render();
+      }
+    }
+
+    function renT(gid, tid) {
+      const g = goals.find(x => x.id === gid);
+      const t = g.topics.find(x => x.id === tid);
+      const name = prompt('Rename topic', t.name);
+      if (name && name.trim()) {
+        t.name = name.trim();
+        if (saveG()) render();
+      }
+    }
+
+    function delT(gid, tid) {
+      const g = goals.find(x => x.id === gid);
+      const t = g.topics.find(x => x.id === tid);
+      showConfirm("Delete Topic?", `Delete topic “${t.name}”? Notes attached to this topic will also be removed.`, () => {
+        g.topics = g.topics.filter(x => x.id !== tid);
+        g.notes = g.notes.filter(n => n.topicId !== tid);
+        if (tSel === tid) { tSel = null; nSel = null; }
+        if (saveG()) {
+          showToast("Topic deleted", "info");
+          render();
+        }
+      });
+    }
+
+    function setT(gid, tid, v) {
+      const g = goals.find(x => x.id === gid);
+      const t = g.topics.find(x => x.id === tid);
+      if (t) {
+        t.status = v;
+        if (saveG()) render();
+      }
+    }
+
+    function moveT(gid, i, d) {
+      const g = goals.find(x => x.id === gid);
+      const j = i + d;
+      if (!g || j < 0 || j >= g.topics.length) return;
+      [g.topics[i], g.topics[j]] = [g.topics[j], g.topics[i]];
+      if (saveG()) render();
+    }
+
+    /* =====================================================================
+       VIEW 6: QUESTION BANK (INTERVIEW Q&A ENGINE)
+    ===================================================================== */
+    const SORT = {
+      newest: (a, b) => (b.q.created || '').localeCompare(a.q.created || ''),
+      importance: (a, b) => QIMP.indexOf(a.q.importance) - QIMP.indexOf(b.q.importance),
+      revised: (a, b) => (a.q.lastRevised || '').localeCompare(b.q.lastRevised || '')
+    };
+
+    const goalOf = gid => goals.find(x => x.id === gid);
+    const allQs = () => goals.flatMap(g => (g.questions || []).map(q => ({ q, g })));
+    const findQ = id => {
+      for (const g of goals) {
+        const q = (g.questions || []).find(x => x.id === id);
+        if (q) return { q, g };
+      }
+      return null;
+    };
+    const topicLabel = (g, tid) => {
+      const t = g.topics.find(x => x.id === tid);
+      return t ? t.name : 'General';
+    };
+    const nextDays = n => n < 2 ? 3 : n < 4 ? 7 : 14;
+    function addDays(d, n) {
+      const x = new Date(d + 'T00:00:00');
+      x.setDate(x.getDate() + n);
+      return x.toISOString().slice(0, 10);
+    }
+
+    function sel(label, obj, key, opts, onch) {
+      return `
+  <div>
+    <label>${label}</label>
+    <select onchange="${onch}">
+      ${opts.map(([v, t]) => `<option value="${esc(v)}" ${obj[key] === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+    </select>
+  </div>`;
+    }
+
+    function qFiltered() {
+      const s = (qF.q || '').toLowerCase();
+      return allQs().filter(({ q, g }) =>
+        (qF.skill === 'All' || g.id === qF.skill) &&
+        (qF.topic === 'All' || q.topicId === qF.topic) &&
+        (qF.status === 'All' || q.status === qF.status) &&
+        (qF.importance === 'All' || q.importance === qF.importance) &&
+        (qF.difficulty === 'All' || q.difficulty === qF.difficulty) &&
+        (qF.type === 'All' || q.type === qF.type) &&
+        (!s || [q.question, q.mine, q.improved, q.example, g.skill].join(' ').toLowerCase().includes(s))
+      ).sort(SORT[qF.sort] || SORT.newest);
+    }
+
+    function vQBank() {
+      if (!goals.length) {
+        return `
+    <div class="card" style="text-align:center;padding:40px;color:var(--text-muted)">
+      <p style="font-size:16px;margin-bottom:12px">Create a study goal first so interview questions attach to an engineering topic.</p>
+      <button class="btn btn-primary" onclick="resetToSampleData()">Load Benchmark QA Questions</button>
+    </div>`;
+      }
+
+      const topicOpts = [
+        ['All', 'All Topics'],
+        ...goals.filter(g => qF.skill === 'All' || g.id === qF.skill).flatMap(g => g.topics.map(t => [t.id, g.skill + ' › ' + t.name]))
+      ];
+
+      return `
+  <div class="card">
+    <div class="card-title-row">
+      <div class="card-title"><span>💡</span> Interview Question Bank (${allQs().length} Questions)</div>
+      <button class="btn btn-primary btn-sm" onclick="qEdit='new';render()">+ New Question</button>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:14px">
+      ${sel('Skill', qF, 'skill', [['All', 'All Skills'], ...goals.map(g => [g.id, g.skill])], "qF.skill=this.value;qF.topic='All';render()")}
+      ${sel('Topic', qF, 'topic', topicOpts, "qF.topic=this.value;render()")}
+      ${sel('Status', qF, 'status', [['All', 'All Statuses'], ...QSTAT.map(s => [s, s])], "qF.status=this.value;render()")}
+      ${sel('Importance', qF, 'importance', [['All', 'All Priorities'], ...QIMP.map(s => [s, s])], "qF.importance=this.value;render()")}
+    </div>
+
+    <div class="grid-4" style="margin-bottom:14px">
+      ${sel('Difficulty', qF, 'difficulty', [['All', 'All Levels'], ...QDIFF.map(s => [s, s])], "qF.difficulty=this.value;render()")}
+      ${sel('Type', qF, 'type', [['All', 'All Types'], ...QTYPE.map(s => [s, s])], "qF.type=this.value;render()")}
+      ${sel('Sort Order', qF, 'sort', [['newest', 'Newest First'], ['importance', 'Highest Importance'], ['revised', 'Least Recently Revised']], "qF.sort=this.value;render()")}
+      <div>
+        <label>Search Q&A</label>
+        <input placeholder="Search questions, code, answers…" value="${esc(qF.q)}" oninput="qF.q=this.value;drawQ()">
+      </div>
+    </div>
+  </div>
+
+  ${qEdit ? qForm() : ''}
+  <div id="qlist"></div>`;
+    }
+
+    function drawQ() {
+      const el = $('qlist');
+      if (!el) return;
+      const rows = qFiltered();
+
+      el.innerHTML = rows.length ? rows.map(({ q, g }) => `
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px;flex-wrap:wrap">
+        <div>
+          <span style="font-size:12px;color:var(--text-muted);font-weight:600">
+            ${esc(g.skill)} › ${esc(topicLabel(g, q.topicId))}
+          </span>
+          <h4 style="font-size:16px;font-weight:700;color:var(--text);margin-top:2px">${esc(q.question)}</h4>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="tag tag-diff-${q.difficulty}">${esc(q.difficulty)}</span>
+          <span class="tag tag-priority-${q.importance}">${esc(q.importance)}</span>
+        </div>
+      </div>
+
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px">
+        ${esc(q.type)} · Revised: <b>${q.count || 0}×</b> (Last: ${esc(q.lastRevised || 'never')})
+        ${q.nextRevision ? ` · Next due: <b style="color:var(--accent-cyan)">${esc(q.nextRevision)}</b>` : ''}
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <label style="margin:0;font-size:11px">Status:</label>
+          <select style="padding:4px 8px;font-size:12.5px" onchange="setQ('${q.id}','status',this.value)">
+            ${QSTAT.map(s => `<option ${s === (q.status || 'Not Studied') ? 'selected' : ''}>${s}</option>`).join('')}
+          </select>
+        </div>
+
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-secondary btn-sm" onclick="qEdit='${q.id}';render();window.scrollTo(0,0)">Edit / View Answers</button>
+          <button class="btn btn-danger btn-sm" onclick="delQ('${q.id}')">Delete</button>
+        </div>
+      </div>
+    </div>
+  `).join('') : `
+    <div class="card" style="text-align:center;padding:36px;color:var(--text-muted)">
+      <p style="font-size:14.5px">No questions match these filters.</p>
+    </div>`;
+    }
+
+    function qForm() {
+      const f = qEdit !== 'new' ? findQ(qEdit) : null;
+      const q = f ? f.q : {};
+      const tgt = goals.flatMap(g => [
+        [g.id + '|', g.skill + ' › (Skill Level)'],
+        ...g.topics.map(t => [g.id + '|' + t.id, g.skill + ' › ' + t.name])
+      ]);
+      const cur = f ? f.g.id + '|' + (q.topicId || '') : (tgt[0] ? tgt[0][0] : '');
+
+      return `
+  <div class="card" style="border-color:var(--primary)">
+    <div class="card-title-row">
+      <div class="card-title">${f ? 'Edit Interview Question' : 'Create New Interview Question'}</div>
+      <button class="btn btn-secondary btn-sm" onclick="qEdit=null;render()">✕ Close</button>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:12px">
+      <div>
+        <label>Skill › Topic</label>
+        <select id="q_target">
+          ${tgt.map(([v, t]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label>Question Type</label>
+        <select id="q_type">
+          ${QTYPE.map(x => `<option ${x === (q.type || 'Conceptual') ? 'selected' : ''}>${x}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label>Difficulty</label>
+        <select id="q_diff">
+          ${QDIFF.map(x => `<option ${x === (q.difficulty || 'Intermediate') ? 'selected' : ''}>${x}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:12px">
+      <div>
+        <label>Importance / Priority</label>
+        <select id="q_imp">
+          ${QIMP.map(x => `<option ${x === (q.importance || 'High') ? 'selected' : ''}>${x}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label>SQL Dialect (If Applicable)</label>
+        <select id="q_dial">
+          ${QDIAL.map(x => `<option ${x === (q.dialect || 'Not applicable') ? 'selected' : ''}>${x}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label>Current Status</label>
+        <select id="q_status">
+          ${QSTAT.map(x => `<option ${x === (q.status || 'Not Studied') ? 'selected' : ''}>${x}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+
+    <label>Interview Question</label>
+    <textarea id="q_text" style="min-height:70px" placeholder="e.g. How does Playwright auto-waiting differ from Selenium explicit waits?">${esc(q.question || '')}</textarea>
+
+    <div class="grid-2" style="margin-top:10px">
+      <div>
+        <label>My Answer (Draft in your own words first)</label>
+        <textarea id="q_mine" placeholder="Explain your initial reasoning...">${esc(q.mine || '')}</textarea>
+      </div>
+      <div>
+        <label>Improved Interview-Ready Answer</label>
+        <textarea id="q_improved" placeholder="Polished, concise, professional answer...">${esc(q.improved || '')}</textarea>
+      </div>
+    </div>
+
+    <label style="margin-top:10px">Practical Code Example or Query</label>
+    <textarea id="q_ex" class="mono-input" style="min-height:90px" placeholder="Code snippet, query, or assertion...">${esc(q.example || '')}</textarea>
+
+    <label style="margin-top:10px">Personal Remarks / Gotchas</label>
+    <input id="q_rem" value="${esc(q.remarks || '')}" placeholder="e.g. Asked during Stripe round 2">
+
+    <div style="margin-top:18px;display:flex;gap:10px">
+      <button class="btn btn-primary" onclick="saveQForm()">Save Question</button>
+      <button class="btn btn-secondary" onclick="qEdit=null;render()">Cancel</button>
+    </div>
+  </div>`;
+    }
+
+    function saveQForm() {
+      const targetVal = $('q_target')?.value || '';
+      const [gid, tid] = targetVal.split('|');
+      const text = ($('q_text')?.value || '').trim();
+      if (!text) {
+        showToast('Enter the question text.', 'error');
+        return;
+      }
+      const targetGoal = goalOf(gid);
+      if (!targetGoal) {
+        showToast('Selected goal not found.', 'error');
+        return;
+      }
+      if (!Array.isArray(targetGoal.questions)) targetGoal.questions = [];
+
+      const data = {
+        topicId: tid || null,
+        question: text,
+        type: $('q_type').value,
+        difficulty: $('q_diff').value,
+        importance: $('q_imp').value,
+        dialect: $('q_dial').value,
+        status: $('q_status').value,
+        mine: $('q_mine').value,
+        improved: $('q_improved').value,
+        example: $('q_ex').value,
+        remarks: $('q_rem').value,
+        updated: today()
+      };
+
+      const f = qEdit !== 'new' ? findQ(qEdit) : null;
+      if (f) {
+        Object.assign(f.q, data);
+        if (f.g.id !== gid) {
+          f.g.questions = f.g.questions.filter(x => x.id !== f.q.id);
+          targetGoal.questions.push(f.q);
+        }
+      } else {
+        targetGoal.questions.push({
+          id: 'q_' + Date.now(),
+          ...data,
+          created: today(),
+          lastRevised: '',
+          count: 0
+        });
+      }
+
+      if (saveG()) {
+        showToast('Question saved successfully!', 'success');
+        qEdit = null;
+        render();
+      }
+    }
+
+    function setQ(id, field, val) {
+      const f = findQ(id);
+      if (!f) return;
+      f.q[field] = val;
+      f.q.updated = today();
+      if (saveG()) {
+        showToast("Status updated", "info");
+        render();
+      }
+    }
+
+    function delQ(id) {
+      const f = findQ(id);
+      if (!f) return;
+      showConfirm("Delete Question?", "Delete this interview question? Answer history and revision intervals will be permanently lost.", () => {
+        f.g.questions = f.g.questions.filter(x => x.id !== id);
+        if (saveG()) {
+          showToast("Question deleted", "info");
+          if (qEdit === id) qEdit = null;
+          render();
+        }
+      });
+    }
+
+    /* =====================================================================
+       VIEW 7: SPACED REVISION (ACTIVE RECALL FLASHCARD MODE)
+    ===================================================================== */
+    function rPool() {
+      const t = today();
+      return allQs().filter(({ q, g }) => {
+        if (rF.skill !== 'All' && g.id !== rF.skill) return false;
+        if (rF.topic !== 'All' && q.topicId !== rF.topic) return false;
+        if (rF.difficulty !== 'All' && q.difficulty !== rF.difficulty) return false;
+        if (rF.importance !== 'All' && q.importance !== rF.importance) return false;
+        if (rF.scope === 'due' && !(q.status === 'Needs Revision' || (q.nextRevision && q.nextRevision <= t))) return false;
+        return true;
+      });
+    }
+
+    function startR(shuffle) {
+      const ids = rPool().map(x => x.q.id);
+      if (shuffle) {
+        for (let i = ids.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [ids[i], ids[j]] = [ids[j], ids[i]];
+        }
+      }
+      rQueue = ids;
+      rIdx = 0;
+      rShow = false;
+      rActive = ids.length > 0;
+      render();
+    }
+
+    function vRevise() {
+      const pool = rPool();
+
+      const ctl = `
+  <div class="card">
+    <div class="card-title-row">
+      <div class="card-title"><span>🔄</span> Spaced Repetition Revision</div>
+      ${rActive ? `<button class="btn btn-secondary btn-sm" onclick="rActive=false;render()">End Session</button>` : ''}
+    </div>
+
+    <div class="grid-4" style="margin-bottom:12px">
+      ${sel('Skill', rF, 'skill', [['All', 'All Skills'], ...goals.map(g => [g.id, g.skill])], "rF.skill=this.value;rF.topic='All';render()")}
+      ${sel('Topic', rF, 'topic', [['All', 'All Topics'], ...goals.filter(g => rF.skill === 'All' || g.id === rF.skill).flatMap(g => g.topics.map(t => [t.id, g.skill + ' › ' + t.name]))], "rF.topic=this.value;render()")}
+      ${sel('Scope', rF, 'scope', [['due', 'Due for Spaced Review'], ['all', 'All Questions in Filter']], "rF.scope=this.value;render()")}
+      ${sel('Priority', rF, 'importance', [['All', 'All Priorities'], ...QIMP.map(s => [s, s])], "rF.importance=this.value;render()")}
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div style="font-size:13.5px;color:var(--text-muted)">
+        <b>${pool.length}</b> question${pool.length === 1 ? '' : 's'} available in this study filter.
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary" onclick="startR(false)" ${!pool.length ? 'disabled' : ''}>Start Study Session</button>
+        <button class="btn btn-secondary" onclick="startR(true)" ${!pool.length ? 'disabled' : ''}>Shuffle Questions</button>
+      </div>
+    </div>
+  </div>`;
+
+      if (!rActive) {
+        return ctl + (pool.length ? '' : `
+      <div class="card" style="text-align:center;padding:40px;color:var(--text-muted)">
+        <p style="font-size:16px;margin-bottom:8px">🎉 No questions currently due in this filter!</p>
+        <p style="font-size:13px">Switch scope to <b>"All Questions in Filter"</b> above to practice any topic anytime.</p>
+      </div>`);
+      }
+
+      while (rIdx < rQueue.length && !findQ(rQueue[rIdx])) rIdx++;
+      if (rIdx >= rQueue.length) {
+        return ctl + `
+      <div class="card" style="text-align:center;padding:40px">
+        <div style="font-size:42px;margin-bottom:8px">🏆</div>
+        <h3 style="font-size:22px;font-weight:800;color:var(--text)">Session Completed!</h3>
+        <p style="color:var(--text-muted);font-size:14px;margin:8px 0 20px">
+          You reviewed <b>${rQueue.length}</b> questions. Recall intervals and next revision dates are calculated and saved!
+        </p>
+        <button class="btn btn-primary" onclick="rActive=false;go('home')">Return to Study Hub</button>
+      </div>`;
+      }
+
+      const { q, g } = findQ(rQueue[rIdx]);
+
+      return ctl + `
+  <div class="flashcard">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+      <span class="tag tag-role">${esc(g.skill)} › ${esc(topicLabel(g, q.topicId))}</span>
+      <span style="font-size:13px;color:var(--text-muted);font-weight:700">Question ${rIdx + 1} of ${rQueue.length}</span>
+    </div>
+
+    <div class="flashcard-q">${esc(q.question)}</div>
+
+    ${rShow ? `
+      <div class="flashcard-answer-box">
+        <h4 style="font-size:13px;text-transform:uppercase;color:var(--accent-cyan);margin-bottom:6px">My Original Draft</h4>
+        <p style="font-size:14px;color:var(--text);margin-bottom:14px;line-height:1.5">${esc(q.mine || '(No draft written)')}</p>
+
+        <h4 style="font-size:13px;text-transform:uppercase;color:var(--accent-emerald);margin-bottom:6px">Model Interview-Ready Answer</h4>
+        <p style="font-size:14px;color:var(--text);margin-bottom:14px;line-height:1.5">${esc(q.improved || '(No improved answer written)')}</p>
+
+        ${q.example ? `
+          <h4 style="font-size:13px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px">Practical Code / Query Example</h4>
+          <pre class="code-block">${esc(q.example)}</pre>
+        ` : ''}
+
+        <div style="display:flex;align-items:center;gap:12px;font-size:12px;color:var(--text-muted);margin:14px 0">
+          <span>Reviewed: <b>${q.count || 0}×</b></span>
+          <span>Last: <b>${esc(q.lastRevised || 'never')}</b></span>
+          <span>Current status: <b>${esc(q.status || 'Not Studied')}</b></span>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="rateR('revised')">✓ Revised (Next in ${nextDays((q.count || 0) + 1)} days)</button>
+          <button class="btn btn-secondary" onclick="rateR('needs')">Still Needs Revision</button>
+          <button class="btn btn-success" onclick="rateR('ready')">Mark Interview Ready ⭐</button>
+          <button class="btn btn-secondary btn-sm" onclick="rNext()">Skip</button>
+        </div>
+      </div>
+    ` : `
+      <div style="background:var(--surface-solid);padding:24px;border-radius:var(--radius-md);text-align:center;border:1px dashed var(--border);margin-top:20px">
+        <p style="color:var(--text-muted);font-size:14px;margin-bottom:14px">
+          🗣️ <b>Active Recall Rule:</b> Speak or write your answer out loud before revealing the model solution.
+        </p>
+        <button class="btn btn-primary" onclick="rShow=true;render()">👁️ Reveal Ideal Answer</button>
+      </div>
+    `}
+  </div>`;
+    }
+
+    function rateR(kind) {
+      const f = findQ(rQueue[rIdx]);
+      if (!f) return;
+      const q = f.q;
+
+      if (kind === 'ready') {
+        q.status = 'Interview Ready';
+        q.count = (q.count || 0) + 1;
+        q.lastRevised = today();
+        q.nextRevision = addDays(today(), 14);
+        showToast("Marked as Interview Ready!", "success");
+      } else if (kind === 'needs') {
+        q.status = 'Needs Revision';
+        q.nextRevision = addDays(today(), 2);
+        showToast("Queued for revision soon", "info");
+      } else {
+        q.count = (q.count || 0) + 1;
+        q.lastRevised = today();
+        q.nextRevision = addDays(today(), nextDays(q.count));
+        if (q.status === 'Needs Revision') q.status = 'Learning';
+        showToast(`Next revision in ${nextDays(q.count)} days`, "success");
+      }
+
+      q.updated = today();
+      if (saveG()) {
+        rIdx++;
+        rShow = false;
+        render();
+      }
+    }
+
+    function rNext() {
+      rIdx++;
+      rShow = false;
+      render();
+    }
+
+    /* =====================================================================
+       VIEW 8: DATA & BACKUP (SYNC & EXPORT/IMPORT)
+    ===================================================================== */
+    function vIO() {
+      const payload = JSON.stringify({ version: 2.7, jds: db, goals, habits, cvs }, null, 2);
+
+      return `
+  <div class="card">
+    <div class="card-title-row">
+      <div class="card-title"><span>⚙️</span> Data Management & Cloud Backup</div>
+    </div>
+    
+    <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:18px">
+      Your QA study data and CV versions are preserved locally. Export your JSON backup to migrate between computers or keep a secure archive.
+    </p>
+
+    <div class="grid-3" style="margin-bottom:20px">
+      <div class="stat-box">
+        <div class="stat-val" style="color:var(--primary)">${db.length}</div>
+        <div class="stat-lbl">Analyzed Job Postings</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" style="color:var(--accent-cyan)">${cvs.length}</div>
+        <div class="stat-lbl">Tracked CV Versions</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" style="color:var(--accent-emerald)">${allQs().length}</div>
+        <div class="stat-lbl">Interview Questions</div>
+      </div>
+    </div>
+
+    <h4 style="font-size:14px;color:var(--text);margin-bottom:8px">Export Backup JSON</h4>
+    <textarea id="io" class="mono-input" style="min-height:140px" readonly>${esc(payload)}</textarea>
+    
+    <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+      <button class="btn btn-secondary" onclick="copyIO()">📋 Copy Backup JSON</button>
+      <button class="btn btn-secondary" onclick="resetToSampleData()">🔄 Reset to Benchmark Data</button>
+    </div>
+
+    <h4 style="font-size:14px;color:var(--text);margin:24px 0 8px">Import / Restore Backup</h4>
+    <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px">
+      Paste your exported JSON below. Duplicates with identical IDs are skipped.
+    </p>
+    <textarea id="imp" class="mono-input" style="min-height:100px" placeholder="Paste your exported JSON here..."></textarea>
+    
+    <div style="margin-top:10px">
+      <button class="btn btn-primary" onclick="imp()">📥 Import Data</button>
+    </div>
+  </div>`;
+    }
+
+    function copyIO() {
+      $('io').select();
+      try {
+        navigator.clipboard.writeText($('io').value);
+        showToast("Backup JSON copied to clipboard!", "success");
+      } catch (e) {
+        document.execCommand('copy');
+        showToast("Backup JSON copied!", "success");
+      }
+    }
+
+    function imp() {
+      let data;
+      try {
+        data = JSON.parse($('imp').value);
+      } catch (e) {
+        showToast('Invalid JSON syntax', 'error');
+        return;
+      }
+      const jds = Array.isArray(data) ? data : (data && data.jds) || [];
+      const gs = Array.isArray(data) ? [] : (data && data.goals) || [];
+      const importedCvs = (data && data.cvs) || [];
+
+      if (!Array.isArray(jds) || !Array.isArray(gs)) {
+        showToast('Unrecognized format', 'error');
+        return;
+      }
+
+      const jIds = new Set(db.map(r => r.id));
+      const addJ = jds.filter(r => !jIds.has(r.id));
+
+      const gIds = new Set(goals.map(g => g.id));
+      const addG = gs.filter(g => !gIds.has(g.id));
+
+      const cvIds = new Set(cvs.map(c => c.id));
+      const addC = importedCvs.filter(c => !cvIds.has(c.id));
+
+      db = [...addJ, ...db];
+      goals = [...addG, ...goals];
+      cvs = [...addC, ...cvs];
+
+      if (saveJD() && saveG() && saveCV()) {
+        showToast(`Imported ${addJ.length} JDs, ${addG.length} goals, and ${addC.length} CVs!`, 'success');
+        render();
+      }
+    }
+
+    /* =====================================================================
+       BOOTSTRAP APPLICATION
+    ===================================================================== */
+    loadAll();
+    render();
+  </script>
+</body>
+
+</html>

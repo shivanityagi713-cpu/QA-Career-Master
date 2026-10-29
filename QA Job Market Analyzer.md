@@ -1,0 +1,1 @@
+# QA Job Market Analyzer
